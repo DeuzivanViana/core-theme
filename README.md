@@ -87,18 +87,6 @@ hues change.
 | **Core Abyss Pearl** | pure black | almost monochrome: only the blue stands out |
 | **Core Abyss Lantern** | pure black | deep blue lit by warm amber |
 
-| Core Abyss | Core Abyss Black |
-|---|---|
-| ![Core Abyss](docs/screenshots/abyss.png) | ![Core Abyss Black](docs/screenshots/abyss-black.png) |
-
-| Core Abyss Reef | Core Abyss Drift |
-|---|---|
-| ![Core Abyss Reef](docs/screenshots/abyss-reef.png) | ![Core Abyss Drift](docs/screenshots/abyss-drift.png) |
-
-| Core Abyss Pearl | Core Abyss Lantern |
-|---|---|
-| ![Core Abyss Pearl](docs/screenshots/abyss-pearl.png) | ![Core Abyss Lantern](docs/screenshots/abyss-lantern.png) |
-
 ![Abyss family](docs/previews/abyss.svg)
 
 The first twelve share the same syntax colors. Black only changes the backgrounds; the tinted variants also change the UI
