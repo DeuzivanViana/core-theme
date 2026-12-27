@@ -1,0 +1,21 @@
+{
+  "order": 1,
+  "title": "Black variant",
+  "description": "Same palette and roles as the base theme; only the background layers move one step down, so the background is pure black. The distance between layers is kept, so the selection, the cursor line and floating windows remain distinguishable.\n\nHere `bg_dim` is *lighter* than the background: in Neovim, with `dim_inactive = true`, unfocused windows turn charcoal (`#0A0A0A`) while the focused one stays black.",
+  "preview": "core",
+  "themes": {
+    "black": {
+      "label": "Black",
+      "colors": {
+        "bg_dim": "#0A0A0A",
+        "bg": "#000000",
+        "bg_1": "#0C0D0E",
+        "bg_2": "#131416",
+        "bg_3": "#1A1C1F",
+        "bg_4": "#26292D",
+        "border": "#17181B",
+        "line_nr": "#34373C"
+      }
+    }
+  }
+}

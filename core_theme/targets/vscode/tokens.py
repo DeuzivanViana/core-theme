@@ -1,5 +1,5 @@
 """VS Code syntax highlighting: TextMate scopes and semantic tokens mapped to palette roles."""
-from ...palette import Theme
+from ...theme import Theme
 
 
 def rule(name: str, scope: list[str], settings: dict) -> dict:
@@ -8,21 +8,21 @@ def rule(name: str, scope: list[str], settings: dict) -> dict:
 
 def token_colors(theme: Theme) -> list[dict]:
     """The `tokenColors` block: TextMate scopes."""
-    C, G = theme.colors, theme.git
+    colors, git = theme.colors, theme.git
 
     def syn(role: str) -> dict:
         color, style = theme.syntax[role]
-        return {"foreground": C[color], **({"fontStyle": style} if style else {})}
+        return {"foreground": colors[color], **({"fontStyle": style} if style else {})}
 
     return [
         rule("Comments", ["comment", "punctuation.definition.comment", "string.comment"], syn("comment")),
-        rule("Doc tags in comments", ["comment keyword.other", "comment storage.type", "comment.block.documentation entity.name.type"], {"foreground": C["fg_2"], "fontStyle": "italic"}),
+        rule("Doc tags in comments", ["comment keyword.other", "comment storage.type", "comment.block.documentation entity.name.type"], {"foreground": colors["fg_2"], "fontStyle": "italic"}),
 
         rule("Strings", ["string", "string.quoted", "string.template", "markup.inline.raw.string"], syn("string")),
         rule("String delimiters", ["punctuation.definition.string"], syn("string")),
         rule("Escapes", ["constant.character.escape", "constant.character.entity", "constant.character.format.placeholder"], syn("escape")),
         rule("Regex", ["string.regexp", "source.regexp"], syn("regex")),
-        rule("Interpolation (content back to normal)", ["meta.embedded", "meta.template.expression", "source.groovy.embedded"], {"foreground": C["fg"]}),
+        rule("Interpolation (content back to normal)", ["meta.embedded", "meta.template.expression", "source.groovy.embedded"], {"foreground": colors["fg"]}),
         rule("Interpolation (delimiters)", ["punctuation.definition.template-expression", "punctuation.section.embedded", "punctuation.definition.interpolation"], syn("keyword")),
 
         rule("Numbers", ["constant.numeric", "keyword.other.unit"], syn("number")),
@@ -60,43 +60,43 @@ def token_colors(theme: Theme) -> list[dict]:
         rule("Tag delimiters", ["punctuation.definition.tag", "meta.tag punctuation"], syn("punctuation")),
         rule("Attributes", ["entity.other.attribute-name"], syn("attribute")),
         rule("HTML entities", ["constant.character.entity.html", "punctuation.definition.entity.html"], syn("escape")),
-        rule("JSX text", ["meta.jsx.children", "JSXNested"], {"foreground": C["fg"]}),
+        rule("JSX text", ["meta.jsx.children", "JSXNested"], {"foreground": colors["fg"]}),
 
         rule("CSS: class selectors", ["entity.other.attribute-name.class.css", "entity.other.attribute-name.class"], syn("type")),
         rule("CSS: id", ["entity.other.attribute-name.id"], syn("number")),
         rule("CSS: pseudo-classes", ["entity.other.attribute-name.pseudo-class", "entity.other.attribute-name.pseudo-element"], syn("attribute")),
         rule("CSS: tag", ["source.css entity.name.tag", "source.scss entity.name.tag", "source.less entity.name.tag"], syn("tag")),
-        rule("CSS: properties", ["support.type.property-name.css", "support.type.property-name.scss", "support.type.property-name.less", "support.type.vendored.property-name"], {"foreground": C["steel"]}),
+        rule("CSS: properties", ["support.type.property-name.css", "support.type.property-name.scss", "support.type.property-name.less", "support.type.vendored.property-name"], {"foreground": colors["steel"]}),
         rule("CSS: values", ["support.constant.property-value", "support.constant.font-name", "support.constant.color", "constant.other.color"], syn("constant")),
         rule("CSS: variables", ["variable.css", "variable.scss", "variable.argument.css", "variable.other.less"], syn("variable")),
         rule("CSS: at-rules", ["keyword.control.at-rule", "punctuation.definition.keyword.css"], syn("storage")),
 
-        rule("JSON: key level 0", ["source.json meta.structure.dictionary.json support.type.property-name.json"], {"foreground": C["purple"]}),
-        rule("JSON: key level 1", ["source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"], {"foreground": C["yellow"]}),
-        rule("JSON: key level 2", ["source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"], {"foreground": C["orange"]}),
-        rule("JSON: key level 3", ["source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"], {"foreground": C["red"]}),
-        rule("JSON: key level 4+", ["source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"], {"foreground": C["blue"]}),
+        rule("JSON: key level 0", ["source.json meta.structure.dictionary.json support.type.property-name.json"], {"foreground": colors["purple"]}),
+        rule("JSON: key level 1", ["source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"], {"foreground": colors["yellow"]}),
+        rule("JSON: key level 2", ["source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"], {"foreground": colors["orange"]}),
+        rule("JSON: key level 3", ["source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"], {"foreground": colors["red"]}),
+        rule("JSON: key level 4+", ["source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"], {"foreground": colors["blue"]}),
         rule("JSON: constants", ["constant.language.json"], syn("constant")),
 
         rule("Markdown: headings", ["markup.heading", "markup.heading entity.name", "entity.name.section.markdown", "punctuation.definition.heading.markdown"], syn("heading")),
-        rule("Markdown: H1", ["heading.1.markdown entity.name", "markup.heading.setext.1"], {"foreground": C["teal"], "fontStyle": "bold"}),
-        rule("Markdown: bold", ["markup.bold"], {"foreground": C["red"], "fontStyle": "bold"}),
-        rule("Markdown: italic", ["markup.italic"], {"foreground": C["red"], "fontStyle": "italic"}),
-        rule("Markdown: bold italic", ["markup.bold markup.italic", "markup.italic markup.bold"], {"foreground": C["red"], "fontStyle": "italic bold"}),
-        rule("Markdown: strikethrough", ["markup.strikethrough"], {"foreground": C["fg_2"], "fontStyle": "strikethrough"}),
+        rule("Markdown: H1", ["heading.1.markdown entity.name", "markup.heading.setext.1"], {"foreground": colors["teal"], "fontStyle": "bold"}),
+        rule("Markdown: bold", ["markup.bold"], {"foreground": colors["red"], "fontStyle": "bold"}),
+        rule("Markdown: italic", ["markup.italic"], {"foreground": colors["red"], "fontStyle": "italic"}),
+        rule("Markdown: bold italic", ["markup.bold markup.italic", "markup.italic markup.bold"], {"foreground": colors["red"], "fontStyle": "italic bold"}),
+        rule("Markdown: strikethrough", ["markup.strikethrough"], {"foreground": colors["fg_2"], "fontStyle": "strikethrough"}),
         rule("Markdown: links", ["markup.underline.link", "string.other.link", "meta.link.inline", "meta.link.reference", "meta.image.inline"], syn("link")),
-        rule("Markdown: link text", ["string.other.link.title.markdown", "string.other.link.description.markdown"], {"foreground": C["red"]}),
+        rule("Markdown: link text", ["string.other.link.title.markdown", "string.other.link.description.markdown"], {"foreground": colors["red"]}),
         rule("Markdown: code", ["markup.inline.raw", "markup.fenced_code.block.markdown punctuation.definition.markdown", "markup.raw.block"], syn("string")),
-        rule("Markdown: code block language", ["fenced_code.block.language"], {"foreground": C["fg_2"]}),
+        rule("Markdown: code block language", ["fenced_code.block.language"], {"foreground": colors["fg_2"]}),
         rule("Markdown: lists", ["punctuation.definition.list.begin.markdown", "beginning.punctuation.definition.list.markdown", "markup.list punctuation"], syn("punctuation")),
-        rule("Markdown: blockquote", ["markup.quote"], {"foreground": C["fg_2"], "fontStyle": "italic"}),
+        rule("Markdown: blockquote", ["markup.quote"], {"foreground": colors["fg_2"], "fontStyle": "italic"}),
         rule("Markdown: blockquote marker", ["punctuation.definition.quote.begin.markdown"], syn("boolean")),
-        rule("Markdown: separator", ["meta.separator.markdown"], {"foreground": C["fg_3"]}),
+        rule("Markdown: separator", ["meta.separator.markdown"], {"foreground": colors["fg_3"]}),
 
-        rule("Diff: inserted", ["markup.inserted", "meta.diff.header.to-file", "punctuation.definition.inserted"], {"foreground": G["added"]}),
-        rule("Diff: deleted", ["markup.deleted", "meta.diff.header.from-file", "punctuation.definition.deleted"], {"foreground": G["deleted"]}),
-        rule("Diff: changed", ["markup.changed", "punctuation.definition.changed"], {"foreground": G["modified"]}),
-        rule("Diff: range", ["meta.diff.range", "meta.diff.header"], {"foreground": C["purple"]}),
+        rule("Diff: inserted", ["markup.inserted", "meta.diff.header.to-file", "punctuation.definition.inserted"], {"foreground": git["added"]}),
+        rule("Diff: deleted", ["markup.deleted", "meta.diff.header.from-file", "punctuation.definition.deleted"], {"foreground": git["deleted"]}),
+        rule("Diff: changed", ["markup.changed", "punctuation.definition.changed"], {"foreground": git["modified"]}),
+        rule("Diff: range", ["meta.diff.range", "meta.diff.header"], {"foreground": colors["purple"]}),
         rule("Underline", ["markup.underline"], {"fontStyle": "underline"}),
 
         rule("INI/TOML: sections", ["entity.name.section.group-title.ini", "entity.name.section.toml", "support.type.property-name.table.toml"], syn("keyword")),
@@ -108,8 +108,8 @@ def token_colors(theme: Theme) -> list[dict]:
         rule("Rust/C: preprocessor", ["meta.preprocessor", "keyword.control.directive", "entity.name.function.preprocessor"], syn("decorator")),
         rule("Go: packages", ["entity.name.package.go", "entity.name.import.go"], syn("module")),
         rule("Placeholders", ["constant.other.placeholder"], syn("number")),
-        rule("Invalid", ["invalid", "invalid.illegal"], {"foreground": C["red"], "fontStyle": "underline"}),
-        rule("Deprecated", ["invalid.deprecated"], {"foreground": C["fg_2"], "fontStyle": "strikethrough"}),
+        rule("Invalid", ["invalid", "invalid.illegal"], {"foreground": colors["red"], "fontStyle": "underline"}),
+        rule("Deprecated", ["invalid.deprecated"], {"foreground": colors["fg_2"], "fontStyle": "strikethrough"}),
     ]
 
 

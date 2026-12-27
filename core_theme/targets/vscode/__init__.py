@@ -2,7 +2,8 @@
 import json
 from pathlib import Path
 
-from ...palette import Palette, Theme
+from ...palette import Palette
+from ...theme import Theme
 from .tokens import semantic_token_colors, token_colors
 from .ui import ui_colors
 
@@ -51,9 +52,11 @@ def theme_path(theme: Theme) -> str:
 
 
 def manifest(themes: list[Theme]) -> dict:
-    """package.json: the static manifest plus the list of themes."""
+    """package.json: the static manifest plus the theme count and the list of themes."""
+    static = json.loads(MANIFEST.read_text(encoding="utf-8"))
     return {
-        **json.loads(MANIFEST.read_text(encoding="utf-8")),
+        **static,
+        "description": static["description"].format(theme_count=len(themes)),
         "contributes": {"themes": [
             {"label": t.label, "uiTheme": "vs-dark", "path": f"./{theme_path(t)}"} for t in themes
         ]},

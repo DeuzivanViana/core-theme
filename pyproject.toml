@@ -1,0 +1,10 @@
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "C90"]
+
+[tool.ruff.lint.per-file-ignores]
+# One rule per line: the scope table is easier to scan and compare that way.
+"core_theme/targets/vscode/tokens.py" = ["E501"]

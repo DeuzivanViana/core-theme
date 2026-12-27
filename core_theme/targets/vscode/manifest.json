@@ -1,7 +1,7 @@
 {
   "name": "core-theme",
   "displayName": "Core Theme",
-  "description": "Dark charcoal theme with a sea-green accent. 44 dark themes: Core, Core Black, ten tinted variants, ten black-background palettes, ten IR variants without italics, six blood-red ones and six ocean-blue ones.",
+  "description": "Dark charcoal theme with a sea-green accent. {theme_count} dark themes: Core, Core Black, ten tinted variants, ten black-background palettes, ten IR variants without italics, six blood-red ones and six ocean-blue ones.",
   "version": "2.2.0",
   "publisher": "core-theme",
   "license": "MIT",
