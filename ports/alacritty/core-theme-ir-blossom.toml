@@ -1,0 +1,35 @@
+# Core IR Blossom — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-ir-blossom.toml"]
+[colors.primary]
+background = "#000000"
+foreground = "#F6F3E8"
+
+[colors.cursor]
+cursor = "#FFFFFF"
+text = "#000000"
+
+[colors.selection]
+background = "#4C2123"
+text = "CellForeground"
+
+[colors.normal]
+black = "#4C2123"
+red = "#FF6C60"
+green = "#A8FF60"
+yellow = "#FFFFB6"
+blue = "#96CBFE"
+magenta = "#FF73FD"
+cyan = "#C6C5FE"
+white = "#F6F3E8"
+
+[colors.bright]
+black = "#7C7C7C"
+red = "#FFB6B0"
+green = "#CEFFAC"
+yellow = "#FFFFCC"
+blue = "#B5DCFF"
+magenta = "#FF9CFE"
+cyan = "#FEC6DD"
+white = "#FFFFFF"

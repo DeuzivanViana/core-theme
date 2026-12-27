@@ -1,0 +1,23 @@
+{
+  "name": "Core IR Salmon",
+  "background": "#000000",
+  "foreground": "#F6F3E8",
+  "cursorColor": "#FFFFFF",
+  "selectionBackground": "#49260C",
+  "black": "#49260C",
+  "brightBlack": "#7C7C7C",
+  "red": "#FF6C60",
+  "brightRed": "#FFB6B0",
+  "green": "#A8FF60",
+  "brightGreen": "#CEFFAC",
+  "yellow": "#FFFFB6",
+  "brightYellow": "#FFFFCC",
+  "blue": "#96CBFE",
+  "brightBlue": "#B5DCFF",
+  "purple": "#FF73FD",
+  "brightPurple": "#FF9CFE",
+  "cyan": "#C6C5FE",
+  "brightCyan": "#FECBC4",
+  "white": "#F6F3E8",
+  "brightWhite": "#FFFFFF"
+}

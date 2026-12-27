@@ -1,0 +1,35 @@
+# Core Ember — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-ember.toml"]
+[colors.primary]
+background = "#0A0908"
+foreground = "#E8DED6"
+
+[colors.cursor]
+cursor = "#FAAD69"
+text = "#0A0908"
+
+[colors.selection]
+background = "#322A26"
+text = "CellForeground"
+
+[colors.normal]
+black = "#322A26"
+red = "#E4AB8C"
+green = "#BCC67C"
+yellow = "#F2D58C"
+blue = "#F0C47C"
+magenta = "#D9806A"
+cyan = "#E8875E"
+white = "#E8DED6"
+
+[colors.bright]
+black = "#72625A"
+red = "#EBC0A9"
+green = "#C9D195"
+yellow = "#F6E1AC"
+blue = "#F4D29C"
+magenta = "#E09886"
+cyan = "#F3B883"
+white = "#FFFFFF"

@@ -1,0 +1,23 @@
+{
+  "name": "Core Blood Moon",
+  "background": "#000000",
+  "foreground": "#DFE2E6",
+  "cursorColor": "#FF4258",
+  "selectionBackground": "#2E1A24",
+  "black": "#2E1A24",
+  "brightBlack": "#626A73",
+  "red": "#FF5A6E",
+  "brightRed": "#FF8897",
+  "green": "#9CCB9A",
+  "brightGreen": "#B8DAB6",
+  "yellow": "#E0C48A",
+  "brightYellow": "#E9D5AB",
+  "blue": "#8FB0C8",
+  "brightBlue": "#AEC6D7",
+  "purple": "#A9A4DC",
+  "brightPurple": "#C1BDE6",
+  "cyan": "#8CC4C4",
+  "brightCyan": "#ACD5D5",
+  "white": "#DFE2E6",
+  "brightWhite": "#FFFFFF"
+}

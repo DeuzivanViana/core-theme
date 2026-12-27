@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1744 708" width="1744" height="708" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12">
+<rect x="0" y="0" width="1744" height="708" fill="#030303"/>
+<g transform="translate(16 16)">
+<rect x="0" y="0" width="560" height="330" fill="#0A0A0A"/>
+<rect x="120" y="0" width="1" height="306" fill="#1F1C1B"/>
+<text x="14" y="20" fill="#C8C5BE">EXPLORER</text>
+<text x="14" y="43" fill="#9A9791">src</text>
+<rect x="0" y="49" width="120" height="21" fill="#1A1716"/>
+<text x="14" y="64" fill="#DC1F3A">palette.ts</text>
+<text x="14" y="85" fill="#9A9791">theme.json</text>
+<text x="14" y="106" fill="#9A9791">README.md</text>
+<rect x="121" y="30" width="439" height="1" fill="#1F1C1B"/>
+<rect x="121" y="0" width="98" height="2" fill="#DC1F3A"/>
+<text x="134" y="20" fill="#E3E1DD">palette.ts</text>
+<text x="236" y="20" fill="#686868">theme.json</text>
+<rect x="121" y="173" width="439" height="19" fill="#131211"/>
+<text x="154" y="54" fill="#443F3D" text-anchor="end">1</text>
+<text x="168" y="54" xml:space="preserve"><tspan fill="#686868">// One palette, every editor</tspan></text>
+<text x="154" y="73" fill="#443F3D" text-anchor="end">2</text>
+<text x="168" y="73" xml:space="preserve"><tspan fill="#DC1F3A">import</tspan><tspan fill="#7A7A7A"> { </tspan><tspan fill="#E3E1DD">readFile</tspan><tspan fill="#7A7A7A"> } </tspan><tspan fill="#DC1F3A">from</tspan><tspan fill="#D1BC8C"> &#x27;node:fs&#x27;</tspan></text>
+<text x="154" y="92" fill="#443F3D" text-anchor="end">3</text>
+<text x="168" y="92" xml:space="preserve"></text>
+<text x="154" y="111" fill="#443F3D" text-anchor="end">4</text>
+<text x="168" y="111" xml:space="preserve"><tspan fill="#DC1F3A">export</tspan><tspan fill="#DC1F3A"> class </tspan><tspan fill="#A8A195">Palette</tspan><tspan fill="#7A7A7A">&lt;</tspan><tspan fill="#A8A195">T</tspan><tspan fill="#7A7A7A">&gt; {</tspan></text>
+<text x="154" y="130" fill="#443F3D" text-anchor="end">5</text>
+<text x="168" y="130" xml:space="preserve"><tspan fill="#DC1F3A">  private </tspan><tspan fill="#C8C5BE">colors</tspan><tspan fill="#7A7A7A"> = </tspan><tspan fill="#DC1F3A">new </tspan><tspan fill="#A8A195">Map</tspan><tspan fill="#7A7A7A">()</tspan></text>
+<text x="154" y="149" fill="#443F3D" text-anchor="end">6</text>
+<text x="168" y="149" xml:space="preserve"><tspan fill="#FF8FB1">  @cached</tspan></text>
+<text x="154" y="168" fill="#443F3D" text-anchor="end">7</text>
+<text x="168" y="168" xml:space="preserve"><tspan fill="#FFFFFF">  load</tspan><tspan fill="#7A7A7A">(</tspan><tspan fill="#E3E1DD">path</tspan><tspan fill="#7A7A7A">: </tspan><tspan fill="#A8A195">string</tspan><tspan fill="#7A7A7A">, </tspan><tspan fill="#E3E1DD">dark</tspan><tspan fill="#7A7A7A"> = </tspan><tspan fill="#FF4258">true</tspan><tspan fill="#7A7A7A">) {</tspan></text>
+<text x="154" y="187" fill="#9A9791" text-anchor="end">8</text>
+<text x="168" y="187" xml:space="preserve"><tspan fill="#DC1F3A">    if</tspan><tspan fill="#7A7A7A"> (</tspan><tspan fill="#7A7A7A">!</tspan><tspan fill="#E3E1DD">path</tspan><tspan fill="#7A7A7A">) </tspan><tspan fill="#DC1F3A">return</tspan><tspan fill="#FF4258"> null</tspan></text>
+<text x="154" y="206" fill="#443F3D" text-anchor="end">9</text>
+<text x="168" y="206" xml:space="preserve"><tspan fill="#DC1F3A">    const </tspan><tspan fill="#E3E1DD">data</tspan><tspan fill="#7A7A7A"> = </tspan><tspan fill="#A8A195">JSON</tspan><tspan fill="#7A7A7A">.</tspan><tspan fill="#FFFFFF">parse</tspan><tspan fill="#7A7A7A">(</tspan><tspan fill="#FFFFFF">readFile</tspan><tspan fill="#7A7A7A">(</tspan><tspan fill="#E3E1DD">path</tspan><tspan fill="#7A7A7A">))</tspan></text>
+<text x="154" y="225" fill="#443F3D" text-anchor="end">10</text>
+<text x="168" y="225" xml:space="preserve"><tspan fill="#FF4258">    this</tspan><tspan fill="#7A7A7A">.</tspan><tspan fill="#C8C5BE">colors</tspan><tspan fill="#7A7A7A">.</tspan><tspan fill="#FFFFFF">set</tspan><tspan fill="#7A7A7A">(</tspan><tspan fill="#D1BC8C">&#x27;bg&#x27;</tspan><tspan fill="#7A7A7A">, </tspan><tspan fill="#D1BC8C">0x0A</tspan><tspan fill="#7A7A7A">)</tspan></text>
+<text x="154" y="244" fill="#443F3D" text-anchor="end">11</text>
+<text x="168" y="244" xml:space="preserve"><tspan fill="#DC1F3A">    return</tspan><tspan fill="#FF8FB1"> /^#[0-9a-f]{6}$/i</tspan><tspan fill="#7A7A7A">.</tspan><tspan fill="#FFFFFF">test</tspan><tspan fill="#7A7A7A">(</tspan><tspan fill="#E3E1DD">data</tspan><tspan fill="#7A7A7A">.</tspan><tspan fill="#C8C5BE">bg</tspan><tspan fill="#7A7A7A">)</tspan></text>
+<text x="154" y="263" fill="#443F3D" text-anchor="end">12</text>
+<text x="168" y="263" xml:space="preserve"><tspan fill="#7A7A7A">  }</tspan></text>
+<text x="154" y="282" fill="#443F3D" text-anchor="end">13</text>
+<text x="168" y="282" xml:space="preserve"><tspan fill="#7A7A7A">}</tspan></text>
+<rect x="356.98" y="175" width="2" height="15" fill="#FF4258"/>
+<rect x="0" y="306" width="560" height="1" fill="#1F1C1B"/>
+<text x="14" y="322" fill="#DC1F3A" font-weight="bold">Core Blood</text>
+<text x="546" y="322" fill="#9A9791" text-anchor="end">main</text>
+<rect x="0.5" y="0.5" width="559" height="329" fill="none" stroke="#3A171F"/>
+</g>
+<g transform="translate(592 16)">
+<rect x="0" y="0" width="560" height="330" fill="#000000"/>
+<rect x="120" y="0" width="1" height="306" fill="#191616"/>
+<text x="14" y="20" fill="#C8C5BE">EXPLORER</text>
+<text x="14" y="43" fill="#9A9791">src</text>
+<rect x="0" y="49" width="120" height="21" fill="#151212"/>
+<text x="14" y="64" fill="#DC1F3A">palette.ts</text>
+<text x="14" y="85" fill="#9A9791">theme.json</text>
+<text x="14" y="106" fill="#9A9791">README.md</text>
+<rect x="121" y="30" width="439" height="1" fill="#191616"/>
+<rect x="121" y="0" width="98" height="2" fill="#DC1F3A"/>
+<text x="134" y="20" fill="#E3E1DD">palette.ts</text>
+<text x="236" y="20" fill="#686868">theme.json</text>
+<rect x="121" y="173" width="439" height="19" fill="#0D0C0C"/>
+<text x="154" y="54" fill="#3B3635" text-anchor="end">1</text>
+<text x="168" y="54" xml:space="preserve"><tspan fill="#686868">// One palette, every editor</tspan></text>
+<text x="154" y="73" fill="#3B3635" text-anchor="end">2</text>
+<text x="168" y="73" xml:space="preserve"><tspan fill="#DC1F3A">import</tspan><tspan fill="#7A7A7A"> { </tspan><tspan fill="#E3E1DD">readFile</tspan><tspan fill="#7A7A7A"> } </tspan><tspan fill="#DC1F3A">from</tspan><tspan fill="#D1BC8C"> &#x27;node:fs&#x27;</tspan></text>
+<text x="154" y="92" fill="#3B3635" text-anchor="end">3</text>
+<text x="168" y="92" xml:space="preserve"></text>
+<text x="154" y="111" fill="#3B3635" text-anchor="end">4</text>
+<text x="168" y="111" xml:space="preserve"><tspan fill="#DC1F3A">export</tspan><tspan fill="#DC1F3A"> class </tspan><tspan fill="#A8A195">Palette</tspan><tspan fill="#7A7A7A">&lt;</tspan><tspan fill="#A8A195">T</tspan><tspan fill="#7A7A7A">&gt; {</tspan></text>
+<text x="154" y="130" fill="#3B3635" text-anchor="end">5</text>
+<text x="168" y="130" xml:space="preserve"><tspan fill="#DC1F3A">  private </tspan><tspan fill="#C8C5BE">colors</tspan><tspan fill="#7A7A7A"> = </tspan><tspan fill="#DC1F3A">new </tspan><tspan fill="#A8A195">Map</tspan><tspan fill="#7A7A7A">()</tspan></text>
+<text x="154" y="149" fill="#3B3635" text-anchor="end">6</text>
+<text x="168" y="149" xml:space="preserve"><tspan fill="#FF8FB1">  @cached</tspan></text>
+<text x="154" y="168" fill="#3B3635" text-anchor="end">7</text>
+<text x="168" y="168" xml:space="preserve"><tspan fill="#FFFFFF">  load</tspan><tspan fill="#7A7A7A">(</tspan><tspan fill="#E3E1DD">path</tspan><tspan fill="#7A7A7A">: </tspan><tspan fill="#A8A195">string</tspan><tspan fill="#7A7A7A">, </tspan><tspan fill="#E3E1DD">dark</tspan><tspan fill="#7A7A7A"> = </tspan><tspan fill="#FF4258">true</tspan><tspan fill="#7A7A7A">) {</tspan></text>
+<text x="154" y="187" fill="#9A9791" text-anchor="end">8</text>
+<text x="168" y="187" xml:space="preserve"><tspan fill="#DC1F3A">    if</tspan><tspan fill="#7A7A7A"> (</tspan><tspan fill="#7A7A7A">!</tspan><tspan fill="#E3E1DD">path</tspan><tspan fill="#7A7A7A">) </tspan><tspan fill="#DC1F3A">return</tspan><tspan fill="#FF4258"> null</tspan></text>
+<text x="154" y="206" fill="#3B3635" text-anchor="end">9</text>
+<text x="168" y="206" xml:space="preserve"><tspan fill="#DC1F3A">    const </tspan><tspan fill="#E3E1DD">data</tspan><tspan fill="#7A7A7A"> = </tspan><tspan fill="#A8A195">JSON</tspan><tspan fill="#7A7A7A">.</tspan><tspan fill="#FFFFFF">parse</tspan><tspan fill="#7A7A7A">(</tspan><tspan fill="#FFFFFF">readFile</tspan><tspan fill="#7A7A7A">(</tspan><tspan fill="#E3E1DD">path</tspan><tspan fill="#7A7A7A">))</tspan></text>
+<text x="154" y="225" fill="#3B3635" text-anchor="end">10</text>
+<text x="168" y="225" xml:space="preserve"><tspan fill="#FF4258">    this</tspan><tspan fill="#7A7A7A">.</tspan><tspan fill="#C8C5BE">colors</tspan><tspan fill="#7A7A7A">.</tspan><tspan fill="#FFFFFF">set</tspan><tspan fill="#7A7A7A">(</tspan><tspan fill="#D1BC8C">&#x27;bg&#x27;</tspan><tspan fill="#7A7A7A">, </tspan><tspan fill="#D1BC8C">0x0A</tspan><tspan fill="#7A7A7A">)</tspan></text>
+<text x="154" y="244" fill="#3B3635" text-anchor="end">11</text>
+<text x="168" y="244" xml:space="preserve"><tspan fill="#DC1F3A">    return</tspan><tspan fill="#FF8FB1"> /^#[0-9a-f]{6}$/i</tspan><tspan fill="#7A7A7A">.</tspan><tspan fill="#FFFFFF">test</tspan><tspan fill="#7A7A7A">(</tspan><tspan fill="#E3E1DD">data</tspan><tspan fill="#7A7A7A">.</tspan><tspan fill="#C8C5BE">bg</tspan><tspan fill="#7A7A7A">)</tspan></text>
+<text x="154" y="263" fill="#3B3635" text-anchor="end">12</text>
+<text x="168" y="263" xml:space="preserve"><tspan fill="#7A7A7A">  }</tspan></text>
+<text x="154" y="282" fill="#3B3635" text-anchor="end">13</text>
+<text x="168" y="282" xml:space="preserve"><tspan fill="#7A7A7A">}</tspan></text>
+<rect x="356.98" y="175" width="2" height="15" fill="#FF4258"/>
+<rect x="0" y="306" width="560" height="1" fill="#191616"/>
+<text x="14" y="322" fill="#DC1F3A" font-weight="bold">Core Blood Black</text>
+<text x="546" y="322" fill="#9A9791" text-anchor="end">main</text>
+<rect x="0.5" y="0.5" width="559" height="329" fill="none" stroke="#34141B"/>
+</g>
+<g transform="translate(1168 16)">
+<rect x="0" y="0" width="560" height="330" fill="#000000"/>
+<rect x="120" y="0" width="1" height="306" fill="#191616"/>
+<text x="14" y="20" fill="#D3C4C2">EXPLORER</text>
+<text x="14" y="43" fill="#9C8D8D">src</text>
+<rect x="0" y="49" width="120" height="21" fill="#151212"/>
+<text x="14" y="64" fill="#FF4258">palette.ts</text>
+<text x="14" y="85" fill="#9C8D8D">theme.json</text>
+<text x="14" y="106" fill="#9C8D8D">README.md</text>
+<rect x="121" y="30" width="439" height="1" fill="#191616"/>
+<rect x="121" y="0" width="98" height="2" fill="#FF4258"/>
+<text x="134" y="20" fill="#F1E6E3">palette.ts</text>
+<text x="236" y="20" fill="#726565">theme.json</text>
+<rect x="121" y="173" width="439" height="19" fill="#0D0C0C"/>
+<text x="154" y="54" fill="#3B3635" text-anchor="end">1</text>
+<text x="168" y="54" xml:space="preserve"><tspan fill="#726565">// One palette, every editor</tspan></text>
+<text x="154" y="73" fill="#3B3635" text-anchor="end">2</text>
+<text x="168" y="73" xml:space="preserve"><tspan fill="#FF4258">import</tspan><tspan fill="#8A7A7D"> { </tspan><tspan fill="#F1E6E3">readFile</tspan><tspan fill="#8A7A7D"> } </tspan><tspan fill="#FF4258">from</tspan><tspan fill="#FFE6A3"> &#x27;node:fs&#x27;</tspan></text>
+<text x="154" y="92" fill="#3B3635" text-anchor="end">3</text>
+<text x="168" y="92" xml:space="preserve"></text>
+<text x="154" y="111" fill="#3B3635" text-anchor="end">4</text>
+<text x="168" y="111" xml:space="preserve"><tspan fill="#FF4258">export</tspan><tspan fill="#FF4258"> class </tspan><tspan fill="#FF93AE">Palette</tspan><tspan fill="#8A7A7D">&lt;</tspan><tspan fill="#FF93AE">T</tspan><tspan fill="#8A7A7D">&gt; {</tspan></text>
+<text x="154" y="130" fill="#3B3635" text-anchor="end">5</text>
+<text x="168" y="130" xml:space="preserve"><tspan fill="#FF4258">  private </tspan><tspan fill="#E9C9CF">colors</tspan><tspan fill="#8A7A7D"> = </tspan><tspan fill="#FF4258">new </tspan><tspan fill="#FF93AE">Map</tspan><tspan fill="#8A7A7D">()</tspan></text>
+<text x="154" y="149" fill="#3B3635" text-anchor="end">6</text>
+<text x="168" y="149" xml:space="preserve"><tspan fill="#C5B0CE">  @cached</tspan></text>
+<text x="154" y="168" fill="#3B3635" text-anchor="end">7</text>
+<text x="168" y="168" xml:space="preserve"><tspan fill="#FFF3EC">  load</tspan><tspan fill="#8A7A7D">(</tspan><tspan fill="#F1E6E3">path</tspan><tspan fill="#8A7A7D">: </tspan><tspan fill="#FF93AE">string</tspan><tspan fill="#8A7A7D">, </tspan><tspan fill="#F1E6E3">dark</tspan><tspan fill="#8A7A7D"> = </tspan><tspan fill="#FF5E90">true</tspan><tspan fill="#8A7A7D">) {</tspan></text>
+<text x="154" y="187" fill="#9C8D8D" text-anchor="end">8</text>
+<text x="168" y="187" xml:space="preserve"><tspan fill="#FF4258">    if</tspan><tspan fill="#8A7A7D"> (</tspan><tspan fill="#8A7A7D">!</tspan><tspan fill="#F1E6E3">path</tspan><tspan fill="#8A7A7D">) </tspan><tspan fill="#FF4258">return</tspan><tspan fill="#FF5E90"> null</tspan></text>
+<text x="154" y="206" fill="#3B3635" text-anchor="end">9</text>
+<text x="168" y="206" xml:space="preserve"><tspan fill="#FF4258">    const </tspan><tspan fill="#F1E6E3">data</tspan><tspan fill="#8A7A7D"> = </tspan><tspan fill="#FF93AE">JSON</tspan><tspan fill="#8A7A7D">.</tspan><tspan fill="#FFF3EC">parse</tspan><tspan fill="#8A7A7D">(</tspan><tspan fill="#FFF3EC">readFile</tspan><tspan fill="#8A7A7D">(</tspan><tspan fill="#F1E6E3">path</tspan><tspan fill="#8A7A7D">))</tspan></text>
+<text x="154" y="225" fill="#3B3635" text-anchor="end">10</text>
+<text x="168" y="225" xml:space="preserve"><tspan fill="#FF5E90">    this</tspan><tspan fill="#8A7A7D">.</tspan><tspan fill="#E9C9CF">colors</tspan><tspan fill="#8A7A7D">.</tspan><tspan fill="#FFF3EC">set</tspan><tspan fill="#8A7A7D">(</tspan><tspan fill="#FFE6A3">&#x27;bg&#x27;</tspan><tspan fill="#8A7A7D">, </tspan><tspan fill="#FFB38A">0x0A</tspan><tspan fill="#8A7A7D">)</tspan></text>
+<text x="154" y="244" fill="#3B3635" text-anchor="end">11</text>
+<text x="168" y="244" xml:space="preserve"><tspan fill="#FF4258">    return</tspan><tspan fill="#C5B0CE"> /^#[0-9a-f]{6}$/i</tspan><tspan fill="#8A7A7D">.</tspan><tspan fill="#FFF3EC">test</tspan><tspan fill="#8A7A7D">(</tspan><tspan fill="#F1E6E3">data</tspan><tspan fill="#8A7A7D">.</tspan><tspan fill="#E9C9CF">bg</tspan><tspan fill="#8A7A7D">)</tspan></text>
+<text x="154" y="263" fill="#3B3635" text-anchor="end">12</text>
+<text x="168" y="263" xml:space="preserve"><tspan fill="#8A7A7D">  }</tspan></text>
+<text x="154" y="282" fill="#3B3635" text-anchor="end">13</text>
+<text x="168" y="282" xml:space="preserve"><tspan fill="#8A7A7D">}</tspan></text>
+<rect x="356.98" y="175" width="2" height="15" fill="#FF4258"/>
+<rect x="0" y="306" width="560" height="1" fill="#191616"/>
+<text x="14" y="322" fill="#FF4258" font-weight="bold">Core Blood Arterial</text>
+<text x="546" y="322" fill="#9C8D8D" text-anchor="end">main</text>
+<rect x="0.5" y="0.5" width="559" height="329" fill="none" stroke="#34141B"/>
+</g>
+<g transform="translate(16 362)">
+<rect x="0" y="0" width="560" height="330" fill="#0D0809"/>
+<rect x="120" y="0" width="1" height="306" fill="#25161A"/>
+<text x="14" y="20" fill="#BFA9A7">EXPLORER</text>
+<text x="14" y="43" fill="#8F7A79">src</text>
+<rect x="0" y="49" width="120" height="21" fill="#1E1215"/>
+<text x="14" y="64" fill="#D04A5C">palette.ts</text>
+<text x="14" y="85" fill="#8F7A79">theme.json</text>
+<text x="14" y="106" fill="#8F7A79">README.md</text>
+<rect x="121" y="30" width="439" height="1" fill="#25161A"/>
+<rect x="121" y="0" width="98" height="2" fill="#D04A5C"/>
+<text x="134" y="20" fill="#DCCBC8">palette.ts</text>
+<text x="236" y="20" fill="#73605F">theme.json</text>
+<rect x="121" y="173" width="439" height="19" fill="#170E10"/>
+<text x="154" y="54" fill="#4F363B" text-anchor="end">1</text>
+<text x="168" y="54" xml:space="preserve"><tspan fill="#73605F">// One palette, every editor</tspan></text>
+<text x="154" y="73" fill="#4F363B" text-anchor="end">2</text>
+<text x="168" y="73" xml:space="preserve"><tspan fill="#D04A5C">import</tspan><tspan fill="#856F6F"> { </tspan><tspan fill="#DCCBC8">readFile</tspan><tspan fill="#856F6F"> } </tspan><tspan fill="#D04A5C">from</tspan><tspan fill="#C9A878"> &#x27;node:fs&#x27;</tspan></text>
+<text x="154" y="92" fill="#4F363B" text-anchor="end">3</text>
+<text x="168" y="92" xml:space="preserve"></text>
+<text x="154" y="111" fill="#4F363B" text-anchor="end">4</text>
+<text x="168" y="111" xml:space="preserve"><tspan fill="#D04A5C">export</tspan><tspan fill="#D04A5C"> class </tspan><tspan fill="#C08A86">Palette</tspan><tspan fill="#856F6F">&lt;</tspan><tspan fill="#C08A86">T</tspan><tspan fill="#856F6F">&gt; {</tspan></text>
+<text x="154" y="130" fill="#4F363B" text-anchor="end">5</text>
+<text x="168" y="130" xml:space="preserve"><tspan fill="#D04A5C">  private </tspan><tspan fill="#D2B8B4">colors</tspan><tspan fill="#856F6F"> = </tspan><tspan fill="#D04A5C">new </tspan><tspan fill="#C08A86">Map</tspan><tspan fill="#856F6F">()</tspan></text>
+<text x="154" y="149" fill="#4F363B" text-anchor="end">6</text>
+<text x="168" y="149" xml:space="preserve"><tspan fill="#B58BA0">  @cached</tspan></text>
+<text x="154" y="168" fill="#4F363B" text-anchor="end">7</text>
+<text x="168" y="168" xml:space="preserve"><tspan fill="#EBDAD6">  load</tspan><tspan fill="#856F6F">(</tspan><tspan fill="#DCCBC8">path</tspan><tspan fill="#856F6F">: </tspan><tspan fill="#C08A86">string</tspan><tspan fill="#856F6F">, </tspan><tspan fill="#DCCBC8">dark</tspan><tspan fill="#856F6F"> = </tspan><tspan fill="#E0707C">true</tspan><tspan fill="#856F6F">) {</tspan></text>
+<text x="154" y="187" fill="#8F7A79" text-anchor="end">8</text>
+<text x="168" y="187" xml:space="preserve"><tspan fill="#D04A5C">    if</tspan><tspan fill="#856F6F"> (</tspan><tspan fill="#856F6F">!</tspan><tspan fill="#DCCBC8">path</tspan><tspan fill="#856F6F">) </tspan><tspan fill="#D04A5C">return</tspan><tspan fill="#E0707C"> null</tspan></text>
+<text x="154" y="206" fill="#4F363B" text-anchor="end">9</text>
+<text x="168" y="206" xml:space="preserve"><tspan fill="#D04A5C">    const </tspan><tspan fill="#DCCBC8">data</tspan><tspan fill="#856F6F"> = </tspan><tspan fill="#C08A86">JSON</tspan><tspan fill="#856F6F">.</tspan><tspan fill="#EBDAD6">parse</tspan><tspan fill="#856F6F">(</tspan><tspan fill="#EBDAD6">readFile</tspan><tspan fill="#856F6F">(</tspan><tspan fill="#DCCBC8">path</tspan><tspan fill="#856F6F">))</tspan></text>
+<text x="154" y="225" fill="#4F363B" text-anchor="end">10</text>
+<text x="168" y="225" xml:space="preserve"><tspan fill="#E0707C">    this</tspan><tspan fill="#856F6F">.</tspan><tspan fill="#D2B8B4">colors</tspan><tspan fill="#856F6F">.</tspan><tspan fill="#EBDAD6">set</tspan><tspan fill="#856F6F">(</tspan><tspan fill="#C9A878">&#x27;bg&#x27;</tspan><tspan fill="#856F6F">, </tspan><tspan fill="#CF8A64">0x0A</tspan><tspan fill="#856F6F">)</tspan></text>
+<text x="154" y="244" fill="#4F363B" text-anchor="end">11</text>
+<text x="168" y="244" xml:space="preserve"><tspan fill="#D04A5C">    return</tspan><tspan fill="#B58BA0"> /^#[0-9a-f]{6}$/i</tspan><tspan fill="#856F6F">.</tspan><tspan fill="#EBDAD6">test</tspan><tspan fill="#856F6F">(</tspan><tspan fill="#DCCBC8">data</tspan><tspan fill="#856F6F">.</tspan><tspan fill="#D2B8B4">bg</tspan><tspan fill="#856F6F">)</tspan></text>
+<text x="154" y="263" fill="#4F363B" text-anchor="end">12</text>
+<text x="168" y="263" xml:space="preserve"><tspan fill="#856F6F">  }</tspan></text>
+<text x="154" y="282" fill="#4F363B" text-anchor="end">13</text>
+<text x="168" y="282" xml:space="preserve"><tspan fill="#856F6F">}</tspan></text>
+<rect x="356.98" y="175" width="2" height="15" fill="#E8586A"/>
+<rect x="0" y="306" width="560" height="1" fill="#25161A"/>
+<text x="14" y="322" fill="#D04A5C" font-weight="bold">Core Blood Clot</text>
+<text x="546" y="322" fill="#8F7A79" text-anchor="end">main</text>
+<rect x="0.5" y="0.5" width="559" height="329" fill="none" stroke="#401F28"/>
+</g>
+<g transform="translate(592 362)">
+<rect x="0" y="0" width="560" height="330" fill="#000000"/>
+<rect x="120" y="0" width="1" height="306" fill="#191616"/>
+<text x="14" y="20" fill="#C8C5BE">EXPLORER</text>
+<text x="14" y="43" fill="#9A9791">src</text>
+<rect x="0" y="49" width="120" height="21" fill="#151212"/>
+<text x="14" y="64" fill="#DC1F3A">palette.ts</text>
+<text x="14" y="85" fill="#9A9791">theme.json</text>
+<text x="14" y="106" fill="#9A9791">README.md</text>
+<rect x="121" y="30" width="439" height="1" fill="#191616"/>
+<rect x="121" y="0" width="98" height="2" fill="#DC1F3A"/>
+<text x="134" y="20" fill="#E3E1DD">palette.ts</text>
+<text x="236" y="20" fill="#686868">theme.json</text>
+<rect x="121" y="173" width="439" height="19" fill="#0D0C0C"/>
+<text x="154" y="54" fill="#3B3635" text-anchor="end">1</text>
+<text x="168" y="54" xml:space="preserve"><tspan fill="#686868">// One palette, every editor</tspan></text>
+<text x="154" y="73" fill="#3B3635" text-anchor="end">2</text>
+<text x="168" y="73" xml:space="preserve"><tspan fill="#DC1F3A">import</tspan><tspan fill="#707070"> { </tspan><tspan fill="#E3E1DD">readFile</tspan><tspan fill="#707070"> } </tspan><tspan fill="#DC1F3A">from</tspan><tspan fill="#C9C2B2"> &#x27;node:fs&#x27;</tspan></text>
+<text x="154" y="92" fill="#3B3635" text-anchor="end">3</text>
+<text x="168" y="92" xml:space="preserve"></text>
+<text x="154" y="111" fill="#3B3635" text-anchor="end">4</text>
+<text x="168" y="111" xml:space="preserve"><tspan fill="#DC1F3A">export</tspan><tspan fill="#DC1F3A"> class </tspan><tspan fill="#A8A195">Palette</tspan><tspan fill="#707070">&lt;</tspan><tspan fill="#A8A195">T</tspan><tspan fill="#707070">&gt; {</tspan></text>
+<text x="154" y="130" fill="#3B3635" text-anchor="end">5</text>
+<text x="168" y="130" xml:space="preserve"><tspan fill="#DC1F3A">  private </tspan><tspan fill="#D8D4CB">colors</tspan><tspan fill="#707070"> = </tspan><tspan fill="#DC1F3A">new </tspan><tspan fill="#A8A195">Map</tspan><tspan fill="#707070">()</tspan></text>
+<text x="154" y="149" fill="#3B3635" text-anchor="end">6</text>
+<text x="168" y="149" xml:space="preserve"><tspan fill="#8F8B84">  @cached</tspan></text>
+<text x="154" y="168" fill="#3B3635" text-anchor="end">7</text>
+<text x="168" y="168" xml:space="preserve"><tspan fill="#FFFFFF">  load</tspan><tspan fill="#707070">(</tspan><tspan fill="#E3E1DD">path</tspan><tspan fill="#707070">: </tspan><tspan fill="#A8A195">string</tspan><tspan fill="#707070">, </tspan><tspan fill="#E3E1DD">dark</tspan><tspan fill="#707070"> = </tspan><tspan fill="#DC1F3A">true</tspan><tspan fill="#707070">) {</tspan></text>
+<text x="154" y="187" fill="#9A9791" text-anchor="end">8</text>
+<text x="168" y="187" xml:space="preserve"><tspan fill="#DC1F3A">    if</tspan><tspan fill="#707070"> (</tspan><tspan fill="#707070">!</tspan><tspan fill="#E3E1DD">path</tspan><tspan fill="#707070">) </tspan><tspan fill="#DC1F3A">return</tspan><tspan fill="#DC1F3A"> null</tspan></text>
+<text x="154" y="206" fill="#3B3635" text-anchor="end">9</text>
+<text x="168" y="206" xml:space="preserve"><tspan fill="#DC1F3A">    const </tspan><tspan fill="#E3E1DD">data</tspan><tspan fill="#707070"> = </tspan><tspan fill="#A8A195">JSON</tspan><tspan fill="#707070">.</tspan><tspan fill="#FFFFFF">parse</tspan><tspan fill="#707070">(</tspan><tspan fill="#FFFFFF">readFile</tspan><tspan fill="#707070">(</tspan><tspan fill="#E3E1DD">path</tspan><tspan fill="#707070">))</tspan></text>
+<text x="154" y="225" fill="#3B3635" text-anchor="end">10</text>
+<text x="168" y="225" xml:space="preserve"><tspan fill="#DC1F3A">    this</tspan><tspan fill="#707070">.</tspan><tspan fill="#D8D4CB">colors</tspan><tspan fill="#707070">.</tspan><tspan fill="#FFFFFF">set</tspan><tspan fill="#707070">(</tspan><tspan fill="#C9C2B2">&#x27;bg&#x27;</tspan><tspan fill="#707070">, </tspan><tspan fill="#C9C2B2">0x0A</tspan><tspan fill="#707070">)</tspan></text>
+<text x="154" y="244" fill="#3B3635" text-anchor="end">11</text>
+<text x="168" y="244" xml:space="preserve"><tspan fill="#DC1F3A">    return</tspan><tspan fill="#8F8B84"> /^#[0-9a-f]{6}$/i</tspan><tspan fill="#707070">.</tspan><tspan fill="#FFFFFF">test</tspan><tspan fill="#707070">(</tspan><tspan fill="#E3E1DD">data</tspan><tspan fill="#707070">.</tspan><tspan fill="#D8D4CB">bg</tspan><tspan fill="#707070">)</tspan></text>
+<text x="154" y="263" fill="#3B3635" text-anchor="end">12</text>
+<text x="168" y="263" xml:space="preserve"><tspan fill="#707070">  }</tspan></text>
+<text x="154" y="282" fill="#3B3635" text-anchor="end">13</text>
+<text x="168" y="282" xml:space="preserve"><tspan fill="#707070">}</tspan></text>
+<rect x="356.98" y="175" width="2" height="15" fill="#FF4258"/>
+<rect x="0" y="306" width="560" height="1" fill="#191616"/>
+<text x="14" y="322" fill="#DC1F3A" font-weight="bold">Core Blood Bone</text>
+<text x="546" y="322" fill="#9A9791" text-anchor="end">main</text>
+<rect x="0.5" y="0.5" width="559" height="329" fill="none" stroke="#34141B"/>
+</g>
+<g transform="translate(1168 362)">
+<rect x="0" y="0" width="560" height="330" fill="#000000"/>
+<rect x="120" y="0" width="1" height="306" fill="#15181D"/>
+<text x="14" y="20" fill="#BCC2CA">EXPLORER</text>
+<text x="14" y="43" fill="#87909A">src</text>
+<rect x="0" y="49" width="120" height="21" fill="#111419"/>
+<text x="14" y="64" fill="#F0384F">palette.ts</text>
+<text x="14" y="85" fill="#87909A">theme.json</text>
+<text x="14" y="106" fill="#87909A">README.md</text>
+<rect x="121" y="30" width="439" height="1" fill="#15181D"/>
+<rect x="121" y="0" width="98" height="2" fill="#F0384F"/>
+<text x="134" y="20" fill="#DFE2E6">palette.ts</text>
+<text x="236" y="20" fill="#626A73">theme.json</text>
+<rect x="121" y="173" width="439" height="19" fill="#0B0D10"/>
+<text x="154" y="54" fill="#353B43" text-anchor="end">1</text>
+<text x="168" y="54" xml:space="preserve"><tspan fill="#626A73">// One palette, every editor</tspan></text>
+<text x="154" y="73" fill="#353B43" text-anchor="end">2</text>
+<text x="168" y="73" xml:space="preserve"><tspan fill="#F0384F">import</tspan><tspan fill="#747D86"> { </tspan><tspan fill="#DFE2E6">readFile</tspan><tspan fill="#747D86"> } </tspan><tspan fill="#F0384F">from</tspan><tspan fill="#E0C48A"> &#x27;node:fs&#x27;</tspan></text>
+<text x="154" y="92" fill="#353B43" text-anchor="end">3</text>
+<text x="168" y="92" xml:space="preserve"></text>
+<text x="154" y="111" fill="#353B43" text-anchor="end">4</text>
+<text x="168" y="111" xml:space="preserve"><tspan fill="#F0384F">export</tspan><tspan fill="#F0384F"> class </tspan><tspan fill="#8FB0C8">Palette</tspan><tspan fill="#747D86">&lt;</tspan><tspan fill="#8FB0C8">T</tspan><tspan fill="#747D86">&gt; {</tspan></text>
+<text x="154" y="130" fill="#353B43" text-anchor="end">5</text>
+<text x="168" y="130" xml:space="preserve"><tspan fill="#F0384F">  private </tspan><tspan fill="#B9C4CE">colors</tspan><tspan fill="#747D86"> = </tspan><tspan fill="#F0384F">new </tspan><tspan fill="#8FB0C8">Map</tspan><tspan fill="#747D86">()</tspan></text>
+<text x="154" y="149" fill="#353B43" text-anchor="end">6</text>
+<text x="168" y="149" xml:space="preserve"><tspan fill="#A9A4DC">  @cached</tspan></text>
+<text x="154" y="168" fill="#353B43" text-anchor="end">7</text>
+<text x="168" y="168" xml:space="preserve"><tspan fill="#F4F2EE">  load</tspan><tspan fill="#747D86">(</tspan><tspan fill="#DFE2E6">path</tspan><tspan fill="#747D86">: </tspan><tspan fill="#8FB0C8">string</tspan><tspan fill="#747D86">, </tspan><tspan fill="#DFE2E6">dark</tspan><tspan fill="#747D86"> = </tspan><tspan fill="#F59AAE">true</tspan><tspan fill="#747D86">) {</tspan></text>
+<text x="154" y="187" fill="#87909A" text-anchor="end">8</text>
+<text x="168" y="187" xml:space="preserve"><tspan fill="#F0384F">    if</tspan><tspan fill="#747D86"> (</tspan><tspan fill="#747D86">!</tspan><tspan fill="#DFE2E6">path</tspan><tspan fill="#747D86">) </tspan><tspan fill="#F0384F">return</tspan><tspan fill="#F59AAE"> null</tspan></text>
+<text x="154" y="206" fill="#353B43" text-anchor="end">9</text>
+<text x="168" y="206" xml:space="preserve"><tspan fill="#F0384F">    const </tspan><tspan fill="#DFE2E6">data</tspan><tspan fill="#747D86"> = </tspan><tspan fill="#8FB0C8">JSON</tspan><tspan fill="#747D86">.</tspan><tspan fill="#F4F2EE">parse</tspan><tspan fill="#747D86">(</tspan><tspan fill="#F4F2EE">readFile</tspan><tspan fill="#747D86">(</tspan><tspan fill="#DFE2E6">path</tspan><tspan fill="#747D86">))</tspan></text>
+<text x="154" y="225" fill="#353B43" text-anchor="end">10</text>
+<text x="168" y="225" xml:space="preserve"><tspan fill="#F59AAE">    this</tspan><tspan fill="#747D86">.</tspan><tspan fill="#B9C4CE">colors</tspan><tspan fill="#747D86">.</tspan><tspan fill="#F4F2EE">set</tspan><tspan fill="#747D86">(</tspan><tspan fill="#E0C48A">&#x27;bg&#x27;</tspan><tspan fill="#747D86">, </tspan><tspan fill="#E59A6B">0x0A</tspan><tspan fill="#747D86">)</tspan></text>
+<text x="154" y="244" fill="#353B43" text-anchor="end">11</text>
+<text x="168" y="244" xml:space="preserve"><tspan fill="#F0384F">    return</tspan><tspan fill="#A9A4DC"> /^#[0-9a-f]{6}$/i</tspan><tspan fill="#747D86">.</tspan><tspan fill="#F4F2EE">test</tspan><tspan fill="#747D86">(</tspan><tspan fill="#DFE2E6">data</tspan><tspan fill="#747D86">.</tspan><tspan fill="#B9C4CE">bg</tspan><tspan fill="#747D86">)</tspan></text>
+<text x="154" y="263" fill="#353B43" text-anchor="end">12</text>
+<text x="168" y="263" xml:space="preserve"><tspan fill="#747D86">  }</tspan></text>
+<text x="154" y="282" fill="#353B43" text-anchor="end">13</text>
+<text x="168" y="282" xml:space="preserve"><tspan fill="#747D86">}</tspan></text>
+<rect x="356.98" y="175" width="2" height="15" fill="#FF4258"/>
+<rect x="0" y="306" width="560" height="1" fill="#15181D"/>
+<text x="14" y="322" fill="#F0384F" font-weight="bold">Core Blood Moon</text>
+<text x="546" y="322" fill="#87909A" text-anchor="end">main</text>
+<rect x="0.5" y="0.5" width="559" height="329" fill="none" stroke="#2E1A24"/>
+</g>
+</svg>

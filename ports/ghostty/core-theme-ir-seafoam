@@ -1,0 +1,24 @@
+# Core IR Seafoam — ghostty
+# Usage: copy to ~/.config/ghostty/themes/ and set `theme = core-theme-ir-seafoam` in the ghostty config
+background = #000000
+foreground = #F6F3E8
+cursor-color = #FFFFFF
+cursor-text = #000000
+selection-background = #3A2649
+selection-foreground = #F6F3E8
+palette = 0=#3A2649
+palette = 1=#FF6C60
+palette = 2=#A8FF60
+palette = 3=#FFFFB6
+palette = 4=#96CBFE
+palette = 5=#FF73FD
+palette = 6=#C6C5FE
+palette = 7=#F6F3E8
+palette = 8=#7C7C7C
+palette = 9=#FFB6B0
+palette = 10=#CEFFAC
+palette = 11=#FFFFCC
+palette = 12=#B5DCFF
+palette = 13=#FF9CFE
+palette = 14=#D3D5FE
+palette = 15=#FFFFFF

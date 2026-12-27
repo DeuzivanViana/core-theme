@@ -1,0 +1,23 @@
+{
+  "name": "Core Coral",
+  "background": "#080A0A",
+  "foreground": "#DEE6E8",
+  "cursorColor": "#FFAE94",
+  "selectionBackground": "#263032",
+  "black": "#263032",
+  "brightBlack": "#55696D",
+  "red": "#F2AA92",
+  "brightRed": "#F6C3B2",
+  "green": "#A2D892",
+  "brightGreen": "#B8E1AC",
+  "yellow": "#F0D07C",
+  "brightYellow": "#F4DB9C",
+  "blue": "#80B9F0",
+  "brightBlue": "#A0CBF4",
+  "purple": "#F08C8C",
+  "brightPurple": "#F4ACAC",
+  "cyan": "#5EC8C0",
+  "brightCyan": "#FFBDA9",
+  "white": "#DEE6E8",
+  "brightWhite": "#FFFFFF"
+}

@@ -1,0 +1,35 @@
+# Core Dusk — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-dusk.toml"]
+[colors.primary]
+background = "#0A0A12"
+foreground = "#D9D9D9"
+
+[colors.cursor]
+cursor = "#FFCC00"
+text = "#0A0A12"
+
+[colors.selection]
+background = "#24243F"
+text = "CellForeground"
+
+[colors.normal]
+black = "#24243F"
+red = "#C85E60"
+green = "#A3C679"
+yellow = "#D5B05F"
+blue = "#6A90D0"
+magenta = "#A178C4"
+cyan = "#6EBAD7"
+white = "#D9D9D9"
+
+[colors.bright]
+black = "#60607B"
+red = "#D97A7C"
+green = "#B8D696"
+yellow = "#E2C47F"
+blue = "#89A9DE"
+magenta = "#B795D4"
+cyan = "#B4BCEE"
+white = "#FFFFFF"

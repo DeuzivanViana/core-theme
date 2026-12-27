@@ -1,0 +1,30 @@
+{
+  "name": "core-theme",
+  "displayName": "Core Theme",
+  "description": "Dark charcoal theme with a sea-green accent. 38 dark themes: Core, Core Black, ten tinted variants, ten black-background palettes, ten IR variants without italics and six blood-red ones.",
+  "version": "2.1.0",
+  "publisher": "core-theme",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DeuzivanViana/core-theme.git"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0A0A0A",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "carbon",
+    "core-theme",
+    "neovim"
+  ]
+}

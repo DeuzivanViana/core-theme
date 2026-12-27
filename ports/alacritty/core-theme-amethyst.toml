@@ -1,0 +1,35 @@
+# Core Amethyst — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-amethyst.toml"]
+[colors.primary]
+background = "#000000"
+foreground = "#E2DDE8"
+
+[colors.cursor]
+cursor = "#C3A2FB"
+text = "#000000"
+
+[colors.selection]
+background = "#2A1A35"
+text = "CellForeground"
+
+[colors.normal]
+black = "#2A1A35"
+red = "#F0A9C8"
+green = "#A9E0B4"
+yellow = "#F0D192"
+blue = "#8DB2F6"
+magenta = "#D78DE2"
+cyan = "#B18CF0"
+white = "#E2DDE8"
+
+[colors.bright]
+black = "#6B5C75"
+red = "#F5C7DB"
+green = "#C3E9CB"
+yellow = "#F4DEB1"
+blue = "#AEC8F9"
+magenta = "#E1A9E9"
+cyan = "#D1B9F8"
+white = "#FFFFFF"

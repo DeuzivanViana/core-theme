@@ -1,0 +1,23 @@
+{
+  "name": "Core Blood Arterial",
+  "background": "#000000",
+  "foreground": "#F1E6E3",
+  "cursorColor": "#FF4258",
+  "selectionBackground": "#34141B",
+  "black": "#34141B",
+  "brightBlack": "#726565",
+  "red": "#FF5E90",
+  "brightRed": "#FF8BAF",
+  "green": "#A6DB8A",
+  "brightGreen": "#BFE5AB",
+  "yellow": "#FFE6A3",
+  "brightYellow": "#FFEDBD",
+  "blue": "#93B4DC",
+  "brightBlue": "#B1C9E6",
+  "purple": "#D79BD6",
+  "brightPurple": "#E2B7E1",
+  "cyan": "#96CFC8",
+  "brightCyan": "#B3DCD7",
+  "white": "#F1E6E3",
+  "brightWhite": "#FFFFFF"
+}

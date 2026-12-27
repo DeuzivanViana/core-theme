@@ -1,0 +1,182 @@
+# Core Theme
+
+One palette, every editor. Core Theme is a family of 38 dark themes generated from a single file,
+[`palette.json`](palette.json), so code looks the same in VS Code, Neovim and your terminal.
+
+The base theme has a charcoal background `#0A0A0A`, a sea-green accent `#80CBC4` and soft pastel syntax colors.
+
+| Port | Files | Install |
+|---|---|---|
+| VS Code | [`ports/vscode`](ports/vscode) | [see below](#vs-code) |
+| Neovim | [`ports/neovim`](ports/neovim) | [see below](#neovim) |
+| kitty, Alacritty, Ghostty, WezTerm, Windows Terminal | [`ports/<terminal>`](ports) | [see below](#terminals) |
+
+## Themes
+
+| Theme | Background |
+|---|---|
+| **Core** | charcoal `#0A0A0A` |
+| **Core Black** | pure black `#000000` |
+| **Core Midnight** | deep navy, soft blue accent |
+| **Core Ocean** | deep sea blue, aqua accent |
+| **Core Forest** | green-black, sage accent |
+| **Core Moss** | olive-black, lime accent |
+| **Core Mocha** | warm coffee, amber accent |
+| **Core Rose** | wine-black, rose accent |
+| **Core Plum** | purple-black, lavender accent |
+| **Core Dusk** | indigo, periwinkle accent |
+| **Core Slate** | lighter blue-gray, steel accent (softer contrast) |
+| **Core Graphite** | lighter neutral gray, sea-green accent (softer contrast) |
+
+**Black palettes**: black or near-black backgrounds, each with its own syntax colors.
+
+| Theme | Background | Mood |
+|---|---|---|
+| **Core Onyx** | pure black | muted, low-saturation pastels |
+| **Core Aurora** | pure black | northern lights: aqua, mint, violet |
+| **Core Glacier** | pure black | icy blues and frost |
+| **Core Jade** | pure black | jade greens and gold |
+| **Core Amethyst** | pure black | violets and orchid |
+| **Core Sumi** | near black `#090908` | Japanese ink: indigo, vermilion, ochre |
+| **Core Sakura** | near black `#0A0809` | cherry blossom pinks and leaf green |
+| **Core Ember** | near black `#0A0908` | warm embers: copper, amber |
+| **Core Velvet** | near black `#0B0708` | wine and gold |
+| **Core Coral** | near black `#080A0A` | tropical teal and coral |
+
+![Black palettes](docs/previews/palettes.svg)
+
+**IR family**: pure black, cream text, gray comments, **no italics**. Every variant has the same balance; only the
+hues change.
+
+| Theme | Keywords | Strings |
+|---|---|---|
+| **Core IR Seafoam** | lavender | aqua |
+| **Core IR Dune** | cyan | gold |
+| **Core IR Lagoon** | lilac | cyan |
+| **Core IR Peach** | mint | peach |
+| **Core IR Blossom** | pink | sky blue |
+| **Core IR Olive** | olive | pink |
+| **Core IR Salmon** | salmon | periwinkle |
+| **Core IR Sand** | sand | orchid |
+| **Core IR Amber** | amber | lilac |
+| **Core IR Frost** | sky blue | lime |
+
+![IR family](docs/previews/ir.svg)
+
+**Blood family**: blood red over black, bone and parchment neutrals, **no italics**.
+
+| Theme | Background | Mood |
+|---|---|---|
+| **Core Blood** | charcoal `#0A0A0A` | blood red, bone and parchment |
+| **Core Blood Black** | pure black | the same, on pure black |
+| **Core Blood Arterial** | pure black | brighter red, pinks and gold |
+| **Core Blood Clot** | wine black `#0D0809` | dried, softer reds and earth tones |
+| **Core Blood Bone** | pure black | almost monochrome: only the red stands out |
+| **Core Blood Moon** | pure black | red against cold steel blue |
+
+![Blood family](docs/previews/blood.svg)
+
+The first twelve share the same syntax colors. Black only changes the backgrounds; the tinted variants also change the UI
+accent and the comment color to match their hue. See [`docs/PALETTE.md`](docs/PALETTE.md) for the exact values.
+
+![Core, Core Black and the tinted variants](docs/previews/core.svg)
+
+## Installation
+
+### VS Code
+
+Package the extension and install it:
+
+```sh
+cd ports/vscode
+npx @vscode/vsce package
+code --install-extension core-theme-2.1.0.vsix
+```
+
+Or copy `ports/vscode` to `~/.vscode/extensions/core-theme` and restart VS Code.
+
+Then press `Ctrl+K Ctrl+T` (`Cmd+K Cmd+T` on macOS) and pick any **Core** theme.
+
+**Coming from Nanquim Theme?** Core Theme is the same project under a new name. VS Code treats it as a different
+extension, so uninstall Nanquim Theme and change `workbench.colorTheme` (and any `"[Nanquim ...]"` block) in your
+settings: `Nanquim Sakura` is now `Core Sakura`, and so on.
+
+### Neovim
+
+`ports/neovim/lua/core-theme/palette.lua` is a palette module for a colorscheme plugin to read; it is not a
+colorscheme by itself:
+
+- `M.colors` and `M.roles`: the base palette, and which color each element uses.
+- `M.variants`: the colors each variant replaces in `M.colors`. Merge them over the whole palette, not only the
+  background keys.
+- `M.variant_meta`: variants that also change roles or turn italics off (the IR and Blood families).
+
+### Terminals
+
+Copy the file of the theme you want from `ports/<terminal>/`, for example `ports/kitty/core-theme-sakura.conf`.
+The first lines of each file say where it goes and how to include it. For Windows Terminal, paste the JSON object
+into the `schemes` array of `settings.json` and set `colorScheme` in a profile.
+
+## Colors look different than expected?
+
+Something else is probably overriding the theme colors:
+
+1. Open `Ctrl+Shift+P` → **Preferences: Open User Settings (JSON)**.
+2. Look for `workbench.colorCustomizations` and `editor.tokenColorCustomizations`.
+   Some theme extensions write the accent, borders and line highlight into these blocks, and unscoped entries
+   apply to *every* theme. Delete those blocks, or move their content inside `"[Theme Name]": { ... }`.
+3. Also look for settings left by other theme extensions, and disable or uninstall the ones you no longer use.
+4. Make sure `editor.semanticHighlighting.enabled` is not `false`.
+
+## Recommended settings
+
+```jsonc
+{
+  "workbench.colorTheme": "Core",
+  "editor.semanticHighlighting.enabled": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.cursorBlinking": "smooth",
+  "window.titleBarStyle": "custom"
+}
+```
+
+## Development
+
+```
+palette.json          the only place where colors live
+core_theme/           the generator (Python 3.10+, no dependencies)
+  palette.py          resolves palette.json into complete themes
+  color.py            alpha and contrast helpers
+  cli.py              the list, build and check commands
+  targets/            one module per output
+ports/                generated files, ready to use
+docs/                 generated palette reference and previews
+tests/
+```
+
+Everything under `ports/*/` comes from the generator, except the README, changelog, license and icon of the VS Code
+extension. Do not edit generated files by hand.
+
+```sh
+python3 -m core_theme list                # theme and target names
+python3 -m core_theme build               # regenerate everything
+python3 -m core_theme check               # fail if a generated file is out of date
+python3 -m unittest                       # run the tests
+```
+
+To export only some themes or targets to another folder:
+
+```sh
+python3 -m core_theme build --out ~/themes --target neovim,kitty --theme sakura,onyx
+```
+
+`default` is the name of the base theme.
+
+**Add a theme:** add an entry to `variants` in `palette.json` with a `label`, a `family` and the `colors` it
+changes; everything else is inherited from the base palette. A family can also change which color each element uses
+(`role_set`), turn italics off (`plain`) and set the bracket colors (`brackets`). Then run `build`.
+
+**Add an editor or terminal:** create a module in `core_theme/targets/` with a function
+`render(palette, themes)` that returns `{relative path: file content}`, and register it in
+`core_theme/targets/__init__.py`. Each theme arrives with every color and role already resolved.

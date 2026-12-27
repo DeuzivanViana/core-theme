@@ -1,0 +1,23 @@
+{
+  "name": "Core Sakura",
+  "background": "#0A0809",
+  "foreground": "#E8DEE2",
+  "cursorColor": "#F1ACC3",
+  "selectionBackground": "#31272A",
+  "black": "#31272A",
+  "brightBlack": "#755C64",
+  "red": "#F0B4A2",
+  "brightRed": "#F5CDC1",
+  "green": "#A9D2A2",
+  "brightGreen": "#BFDEBA",
+  "yellow": "#E9D0A2",
+  "brightYellow": "#F0DFBF",
+  "blue": "#9EC4E8",
+  "brightBlue": "#BBD6EF",
+  "purple": "#C7A4E2",
+  "brightPurple": "#D8BFEB",
+  "cyan": "#E6A0B8",
+  "brightCyan": "#F0C1D1",
+  "white": "#E8DEE2",
+  "brightWhite": "#FFFFFF"
+}

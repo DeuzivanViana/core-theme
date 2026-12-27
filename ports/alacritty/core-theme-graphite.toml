@@ -1,0 +1,35 @@
+# Core Graphite — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-graphite.toml"]
+[colors.primary]
+background = "#191919"
+foreground = "#D9D9D9"
+
+[colors.cursor]
+cursor = "#FFCC00"
+text = "#191919"
+
+[colors.selection]
+background = "#3D3D3D"
+text = "CellForeground"
+
+[colors.normal]
+black = "#3D3D3D"
+red = "#C85E60"
+green = "#A3C679"
+yellow = "#D5B05F"
+blue = "#6A90D0"
+magenta = "#A178C4"
+cyan = "#6EBAD7"
+white = "#D9D9D9"
+
+[colors.bright]
+black = "#6E6E6E"
+red = "#D97A7C"
+green = "#B8D696"
+yellow = "#E2C47F"
+blue = "#89A9DE"
+magenta = "#B795D4"
+cyan = "#8CCBE3"
+white = "#FFFFFF"

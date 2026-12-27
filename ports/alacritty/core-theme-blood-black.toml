@@ -1,0 +1,35 @@
+# Core Blood Black — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-blood-black.toml"]
+[colors.primary]
+background = "#000000"
+foreground = "#E3E1DD"
+
+[colors.cursor]
+cursor = "#FF4258"
+text = "#000000"
+
+[colors.selection]
+background = "#34141B"
+text = "CellForeground"
+
+[colors.normal]
+black = "#34141B"
+red = "#FF4258"
+green = "#9CCB7E"
+yellow = "#D1BC8C"
+blue = "#8AA4C0"
+magenta = "#C08FB8"
+cyan = "#8FB8B4"
+white = "#E3E1DD"
+
+[colors.bright]
+black = "#686868"
+red = "#FF7787"
+green = "#B8DAA2"
+yellow = "#DECFAC"
+blue = "#ABBDD2"
+magenta = "#D2AECC"
+cyan = "#AECCC9"
+white = "#FFFFFF"

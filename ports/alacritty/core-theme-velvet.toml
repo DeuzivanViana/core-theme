@@ -1,0 +1,35 @@
+# Core Velvet — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-velvet.toml"]
+[colors.primary]
+background = "#0B0708"
+foreground = "#E8DCDE"
+
+[colors.cursor]
+cursor = "#EBBE79"
+text = "#0B0708"
+
+[colors.selection]
+background = "#342427"
+text = "CellForeground"
+
+[colors.normal]
+black = "#342427"
+red = "#E2A292"
+green = "#B9CA92"
+yellow = "#EFD7A2"
+blue = "#E8C992"
+magenta = "#BC86B4"
+cyan = "#D98C9C"
+white = "#E8DCDE"
+
+[colors.bright]
+black = "#785E63"
+red = "#EABAAE"
+green = "#C8D6AA"
+yellow = "#F4E4C0"
+blue = "#EED8AF"
+magenta = "#C99DC2"
+cyan = "#E7C692"
+white = "#FFFFFF"

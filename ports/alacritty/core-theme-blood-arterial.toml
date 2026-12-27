@@ -1,0 +1,35 @@
+# Core Blood Arterial — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-blood-arterial.toml"]
+[colors.primary]
+background = "#000000"
+foreground = "#F1E6E3"
+
+[colors.cursor]
+cursor = "#FF4258"
+text = "#000000"
+
+[colors.selection]
+background = "#34141B"
+text = "CellForeground"
+
+[colors.normal]
+black = "#34141B"
+red = "#FF5E90"
+green = "#A6DB8A"
+yellow = "#FFE6A3"
+blue = "#93B4DC"
+magenta = "#D79BD6"
+cyan = "#96CFC8"
+white = "#F1E6E3"
+
+[colors.bright]
+black = "#726565"
+red = "#FF8BAF"
+green = "#BFE5AB"
+yellow = "#FFEDBD"
+blue = "#B1C9E6"
+magenta = "#E2B7E1"
+cyan = "#B3DCD7"
+white = "#FFFFFF"

@@ -1,0 +1,24 @@
+# Core Ember — ghostty
+# Usage: copy to ~/.config/ghostty/themes/ and set `theme = core-theme-ember` in the ghostty config
+background = #0A0908
+foreground = #E8DED6
+cursor-color = #FAAD69
+cursor-text = #0A0908
+selection-background = #322A26
+selection-foreground = #E8DED6
+palette = 0=#322A26
+palette = 1=#E4AB8C
+palette = 2=#BCC67C
+palette = 3=#F2D58C
+palette = 4=#F0C47C
+palette = 5=#D9806A
+palette = 6=#E8875E
+palette = 7=#E8DED6
+palette = 8=#72625A
+palette = 9=#EBC0A9
+palette = 10=#C9D195
+palette = 11=#F6E1AC
+palette = 12=#F4D29C
+palette = 13=#E09886
+palette = 14=#F3B883
+palette = 15=#FFFFFF

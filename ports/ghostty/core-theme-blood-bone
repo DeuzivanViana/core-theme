@@ -1,0 +1,24 @@
+# Core Blood Bone — ghostty
+# Usage: copy to ~/.config/ghostty/themes/ and set `theme = core-theme-blood-bone` in the ghostty config
+background = #000000
+foreground = #E3E1DD
+cursor-color = #FF4258
+cursor-text = #000000
+selection-background = #34141B
+selection-foreground = #E3E1DD
+palette = 0=#34141B
+palette = 1=#FF4258
+palette = 2=#A9B89A
+palette = 3=#C9C2B2
+palette = 4=#9AA5AF
+palette = 5=#B3A5B0
+palette = 6=#A0B0AC
+palette = 7=#E3E1DD
+palette = 8=#686868
+palette = 9=#FF7787
+palette = 10=#C1CCB6
+palette = 11=#D8D3C8
+palette = 12=#B6BEC5
+palette = 13=#C8BEC6
+palette = 14=#BBC6C3
+palette = 15=#FFFFFF

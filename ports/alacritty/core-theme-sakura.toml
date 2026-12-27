@@ -1,0 +1,35 @@
+# Core Sakura — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-sakura.toml"]
+[colors.primary]
+background = "#0A0809"
+foreground = "#E8DEE2"
+
+[colors.cursor]
+cursor = "#F1ACC3"
+text = "#0A0809"
+
+[colors.selection]
+background = "#31272A"
+text = "CellForeground"
+
+[colors.normal]
+black = "#31272A"
+red = "#F0B4A2"
+green = "#A9D2A2"
+yellow = "#E9D0A2"
+blue = "#9EC4E8"
+magenta = "#C7A4E2"
+cyan = "#E6A0B8"
+white = "#E8DEE2"
+
+[colors.bright]
+black = "#755C64"
+red = "#F5CDC1"
+green = "#BFDEBA"
+yellow = "#F0DFBF"
+blue = "#BBD6EF"
+magenta = "#D8BFEB"
+cyan = "#F0C1D1"
+white = "#FFFFFF"

@@ -1,0 +1,23 @@
+{
+  "name": "Core Ember",
+  "background": "#0A0908",
+  "foreground": "#E8DED6",
+  "cursorColor": "#FAAD69",
+  "selectionBackground": "#322A26",
+  "black": "#322A26",
+  "brightBlack": "#72625A",
+  "red": "#E4AB8C",
+  "brightRed": "#EBC0A9",
+  "green": "#BCC67C",
+  "brightGreen": "#C9D195",
+  "yellow": "#F2D58C",
+  "brightYellow": "#F6E1AC",
+  "blue": "#F0C47C",
+  "brightBlue": "#F4D29C",
+  "purple": "#D9806A",
+  "brightPurple": "#E09886",
+  "cyan": "#E8875E",
+  "brightCyan": "#F3B883",
+  "white": "#E8DED6",
+  "brightWhite": "#FFFFFF"
+}

@@ -1,0 +1,35 @@
+# Core Jade — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-jade.toml"]
+[colors.primary]
+background = "#000000"
+foreground = "#DDE6E0"
+
+[colors.cursor]
+cursor = "#72D9AD"
+text = "#000000"
+
+[colors.selection]
+background = "#1A352A"
+text = "CellForeground"
+
+[colors.normal]
+black = "#1A352A"
+red = "#D9BA78"
+green = "#ADD67C"
+yellow = "#E6D08E"
+blue = "#8DD3C4"
+magenta = "#9DB8E8"
+cyan = "#6CC4A0"
+white = "#DDE6E0"
+
+[colors.bright]
+black = "#51675E"
+red = "#E1C894"
+green = "#BEDF97"
+yellow = "#ECDCAB"
+blue = "#A7DDD1"
+magenta = "#BACDEF"
+cyan = "#8AD6B5"
+white = "#FFFFFF"

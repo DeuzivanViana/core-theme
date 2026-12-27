@@ -1,0 +1,24 @@
+# Core Onyx — ghostty
+# Usage: copy to ~/.config/ghostty/themes/ and set `theme = core-theme-onyx` in the ghostty config
+background = #000000
+foreground = #DCDCDC
+cursor-color = #E8D9A8
+cursor-text = #000000
+selection-background = #282828
+selection-foreground = #DCDCDC
+palette = 0=#282828
+palette = 1=#C9A3A3
+palette = 2=#9DB898
+palette = 3=#CDBD8C
+palette = 4=#D8CCB0
+palette = 5=#A797C2
+palette = 6=#8C9BB4
+palette = 7=#DCDCDC
+palette = 8=#616161
+palette = 9=#D6B9B9
+palette = 10=#B1C7AD
+palette = 11=#D8CBA5
+palette = 12=#E4DBC8
+palette = 13=#BAAECF
+palette = 14=#C2CCD6
+palette = 15=#FFFFFF

@@ -1,0 +1,23 @@
+{
+  "name": "Core Sumi",
+  "background": "#090908",
+  "foreground": "#E2DCD2",
+  "cursorColor": "#E68967",
+  "selectionBackground": "#2E2C29",
+  "black": "#2E2C29",
+  "brightBlack": "#69635D",
+  "red": "#D98463",
+  "brightRed": "#E09B80",
+  "green": "#9DB78A",
+  "brightGreen": "#B0C5A0",
+  "yellow": "#D7B46B",
+  "brightYellow": "#DFC287",
+  "blue": "#E2D3B4",
+  "brightBlue": "#ECE2CE",
+  "purple": "#A887B8",
+  "brightPurple": "#B89DC5",
+  "cyan": "#7D90C8",
+  "brightCyan": "#E19A80",
+  "white": "#E2DCD2",
+  "brightWhite": "#FFFFFF"
+}

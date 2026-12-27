@@ -1,0 +1,23 @@
+{
+  "name": "Core Amethyst",
+  "background": "#000000",
+  "foreground": "#E2DDE8",
+  "cursorColor": "#C3A2FB",
+  "selectionBackground": "#2A1A35",
+  "black": "#2A1A35",
+  "brightBlack": "#6B5C75",
+  "red": "#F0A9C8",
+  "brightRed": "#F5C7DB",
+  "green": "#A9E0B4",
+  "brightGreen": "#C3E9CB",
+  "yellow": "#F0D192",
+  "brightYellow": "#F4DEB1",
+  "blue": "#8DB2F6",
+  "brightBlue": "#AEC8F9",
+  "purple": "#D78DE2",
+  "brightPurple": "#E1A9E9",
+  "cyan": "#B18CF0",
+  "brightCyan": "#D1B9F8",
+  "white": "#E2DDE8",
+  "brightWhite": "#FFFFFF"
+}

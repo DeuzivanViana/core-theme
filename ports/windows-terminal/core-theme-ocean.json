@@ -1,0 +1,23 @@
+{
+  "name": "Core Ocean",
+  "background": "#070E11",
+  "foreground": "#D9D9D9",
+  "cursorColor": "#FFCC00",
+  "selectionBackground": "#1C3942",
+  "black": "#1C3942",
+  "brightBlack": "#55676D",
+  "red": "#C85E60",
+  "brightRed": "#D97A7C",
+  "green": "#A3C679",
+  "brightGreen": "#B8D696",
+  "yellow": "#D5B05F",
+  "brightYellow": "#E2C47F",
+  "blue": "#6A90D0",
+  "brightBlue": "#89A9DE",
+  "purple": "#A178C4",
+  "brightPurple": "#B795D4",
+  "cyan": "#6EBAD7",
+  "brightCyan": "#8FD3D6",
+  "white": "#D9D9D9",
+  "brightWhite": "#FFFFFF"
+}

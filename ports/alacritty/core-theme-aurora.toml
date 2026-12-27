@@ -1,0 +1,35 @@
+# Core Aurora — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-aurora.toml"]
+[colors.primary]
+background = "#000000"
+foreground = "#DDE4E8"
+
+[colors.cursor]
+cursor = "#87E4D1"
+text = "#000000"
+
+[colors.selection]
+background = "#182D37"
+text = "CellForeground"
+
+[colors.normal]
+black = "#182D37"
+red = "#F0A3C0"
+green = "#97E0A8"
+yellow = "#E9D48C"
+blue = "#8AB4F8"
+magenta = "#B79CF2"
+cyan = "#78C8D8"
+white = "#DDE4E8"
+
+[colors.bright]
+black = "#53626A"
+red = "#F5C2D5"
+green = "#B3E8BF"
+yellow = "#EFDFAA"
+blue = "#ACCAFA"
+magenta = "#CEBCF6"
+cyan = "#9EE2D4"
+white = "#FFFFFF"

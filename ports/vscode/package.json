@@ -1,0 +1,224 @@
+{
+  "name": "core-theme",
+  "displayName": "Core Theme",
+  "description": "Dark charcoal theme with a sea-green accent. 38 dark themes: Core, Core Black, ten tinted variants, ten black-background palettes, ten IR variants without italics and six blood-red ones.",
+  "version": "2.1.0",
+  "publisher": "core-theme",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DeuzivanViana/core-theme.git"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0A0A0A",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "carbon",
+    "core-theme",
+    "neovim"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Core",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme.json"
+      },
+      {
+        "label": "Core Black",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-black.json"
+      },
+      {
+        "label": "Core Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-midnight.json"
+      },
+      {
+        "label": "Core Ocean",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ocean.json"
+      },
+      {
+        "label": "Core Forest",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-forest.json"
+      },
+      {
+        "label": "Core Moss",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-moss.json"
+      },
+      {
+        "label": "Core Mocha",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-mocha.json"
+      },
+      {
+        "label": "Core Rose",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-rose.json"
+      },
+      {
+        "label": "Core Plum",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-plum.json"
+      },
+      {
+        "label": "Core Dusk",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-dusk.json"
+      },
+      {
+        "label": "Core Slate",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-slate.json"
+      },
+      {
+        "label": "Core Graphite",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-graphite.json"
+      },
+      {
+        "label": "Core Onyx",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-onyx.json"
+      },
+      {
+        "label": "Core Aurora",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-aurora.json"
+      },
+      {
+        "label": "Core Glacier",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-glacier.json"
+      },
+      {
+        "label": "Core Jade",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-jade.json"
+      },
+      {
+        "label": "Core Amethyst",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-amethyst.json"
+      },
+      {
+        "label": "Core Sumi",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-sumi.json"
+      },
+      {
+        "label": "Core Sakura",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-sakura.json"
+      },
+      {
+        "label": "Core Ember",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ember.json"
+      },
+      {
+        "label": "Core Velvet",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-velvet.json"
+      },
+      {
+        "label": "Core Coral",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-coral.json"
+      },
+      {
+        "label": "Core IR Seafoam",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ir-seafoam.json"
+      },
+      {
+        "label": "Core IR Dune",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ir-dune.json"
+      },
+      {
+        "label": "Core IR Lagoon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ir-lagoon.json"
+      },
+      {
+        "label": "Core IR Peach",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ir-peach.json"
+      },
+      {
+        "label": "Core IR Blossom",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ir-blossom.json"
+      },
+      {
+        "label": "Core IR Olive",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ir-olive.json"
+      },
+      {
+        "label": "Core IR Salmon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ir-salmon.json"
+      },
+      {
+        "label": "Core IR Sand",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ir-sand.json"
+      },
+      {
+        "label": "Core IR Amber",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ir-amber.json"
+      },
+      {
+        "label": "Core IR Frost",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-ir-frost.json"
+      },
+      {
+        "label": "Core Blood",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-blood.json"
+      },
+      {
+        "label": "Core Blood Black",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-blood-black.json"
+      },
+      {
+        "label": "Core Blood Arterial",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-blood-arterial.json"
+      },
+      {
+        "label": "Core Blood Clot",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-blood-clot.json"
+      },
+      {
+        "label": "Core Blood Bone",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-blood-bone.json"
+      },
+      {
+        "label": "Core Blood Moon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-blood-moon.json"
+      }
+    ]
+  }
+}

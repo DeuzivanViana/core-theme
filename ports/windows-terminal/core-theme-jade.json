@@ -1,0 +1,23 @@
+{
+  "name": "Core Jade",
+  "background": "#000000",
+  "foreground": "#DDE6E0",
+  "cursorColor": "#72D9AD",
+  "selectionBackground": "#1A352A",
+  "black": "#1A352A",
+  "brightBlack": "#51675E",
+  "red": "#D9BA78",
+  "brightRed": "#E1C894",
+  "green": "#ADD67C",
+  "brightGreen": "#BEDF97",
+  "yellow": "#E6D08E",
+  "brightYellow": "#ECDCAB",
+  "blue": "#8DD3C4",
+  "brightBlue": "#A7DDD1",
+  "purple": "#9DB8E8",
+  "brightPurple": "#BACDEF",
+  "cyan": "#6CC4A0",
+  "brightCyan": "#8AD6B5",
+  "white": "#DDE6E0",
+  "brightWhite": "#FFFFFF"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Core Blood Clot",
+  "background": "#0D0809",
+  "foreground": "#DCCBC8",
+  "cursorColor": "#E8586A",
+  "selectionBackground": "#401F28",
+  "black": "#401F28",
+  "brightBlack": "#73605F",
+  "red": "#E8586A",
+  "brightRed": "#EE8794",
+  "green": "#9DB586",
+  "brightGreen": "#B8CAA8",
+  "yellow": "#C9A878",
+  "brightYellow": "#D8C09E",
+  "blue": "#8E9DB5",
+  "brightBlue": "#AEB8CA",
+  "purple": "#B58BA0",
+  "brightPurple": "#CAABBB",
+  "cyan": "#8FAEA8",
+  "brightCyan": "#AEC5C0",
+  "white": "#DCCBC8",
+  "brightWhite": "#FFFFFF"
+}

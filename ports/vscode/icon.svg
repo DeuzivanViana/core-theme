@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect x="1.5" y="1.5" width="253" height="253" rx="48" fill="#0A0A0A" stroke="#1C1E21" stroke-width="3"/>
+  <circle cx="128" cy="128" r="34" fill="#80CBC4"/>
+  <!-- One arc per syntax color around the core -->
+  <g fill="none" stroke-width="16" stroke-linecap="round">
+    <circle cx="128" cy="128" r="76" pathLength="360" stroke="#6EBAD7" stroke-dasharray="36 324" stroke-dashoffset="-12"/>
+    <circle cx="128" cy="128" r="76" pathLength="360" stroke="#A178C4" stroke-dasharray="36 324" stroke-dashoffset="-72"/>
+    <circle cx="128" cy="128" r="76" pathLength="360" stroke="#D6808F" stroke-dasharray="36 324" stroke-dashoffset="-132"/>
+    <circle cx="128" cy="128" r="76" pathLength="360" stroke="#CD775C" stroke-dasharray="36 324" stroke-dashoffset="-192"/>
+    <circle cx="128" cy="128" r="76" pathLength="360" stroke="#D5B05F" stroke-dasharray="36 324" stroke-dashoffset="-252"/>
+    <circle cx="128" cy="128" r="76" pathLength="360" stroke="#A3C679" stroke-dasharray="36 324" stroke-dashoffset="-312"/>
+  </g>
+</svg>

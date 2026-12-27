@@ -1,0 +1,24 @@
+# Core Coral — ghostty
+# Usage: copy to ~/.config/ghostty/themes/ and set `theme = core-theme-coral` in the ghostty config
+background = #080A0A
+foreground = #DEE6E8
+cursor-color = #FFAE94
+cursor-text = #080A0A
+selection-background = #263032
+selection-foreground = #DEE6E8
+palette = 0=#263032
+palette = 1=#F2AA92
+palette = 2=#A2D892
+palette = 3=#F0D07C
+palette = 4=#80B9F0
+palette = 5=#F08C8C
+palette = 6=#5EC8C0
+palette = 7=#DEE6E8
+palette = 8=#55696D
+palette = 9=#F6C3B2
+palette = 10=#B8E1AC
+palette = 11=#F4DB9C
+palette = 12=#A0CBF4
+palette = 13=#F4ACAC
+palette = 14=#FFBDA9
+palette = 15=#FFFFFF

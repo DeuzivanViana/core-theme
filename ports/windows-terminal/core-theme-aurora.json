@@ -1,0 +1,23 @@
+{
+  "name": "Core Aurora",
+  "background": "#000000",
+  "foreground": "#DDE4E8",
+  "cursorColor": "#87E4D1",
+  "selectionBackground": "#182D37",
+  "black": "#182D37",
+  "brightBlack": "#53626A",
+  "red": "#F0A3C0",
+  "brightRed": "#F5C2D5",
+  "green": "#97E0A8",
+  "brightGreen": "#B3E8BF",
+  "yellow": "#E9D48C",
+  "brightYellow": "#EFDFAA",
+  "blue": "#8AB4F8",
+  "brightBlue": "#ACCAFA",
+  "purple": "#B79CF2",
+  "brightPurple": "#CEBCF6",
+  "cyan": "#78C8D8",
+  "brightCyan": "#9EE2D4",
+  "white": "#DDE4E8",
+  "brightWhite": "#FFFFFF"
+}
