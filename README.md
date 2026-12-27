@@ -1,7 +1,7 @@
 # Core Theme
 
-One palette, every editor. Core Theme is a family of 44 dark themes generated from a single file,
-[`palette.json`](palette.json), so code looks the same in VS Code, Neovim and your terminal.
+One palette, every editor. Core Theme is a family of 44 dark themes generated from the files
+in [`palettes/`](palettes), so code looks the same in VS Code, Neovim and your terminal.
 
 The base theme has a charcoal background `#0A0A0A`, a sea-green accent `#80CBC4` and soft pastel syntax colors.
 
@@ -43,7 +43,7 @@ The base theme has a charcoal background `#0A0A0A`, a sea-green accent `#80CBC4`
 | **Core Velvet** | near black `#0B0708` | wine and gold |
 | **Core Coral** | near black `#080A0A` | tropical teal and coral |
 
-![Black palettes](docs/previews/palettes.svg)
+![Black palettes](docs/previews/black-palettes.svg)
 
 **IR family**: pure black, cream text, gray comments, **no italics**. Every variant has the same balance; only the
 hues change.
@@ -98,6 +98,8 @@ hues change.
 | Core Abyss Pearl | Core Abyss Lantern |
 |---|---|
 | ![Core Abyss Pearl](docs/screenshots/abyss-pearl.png) | ![Core Abyss Lantern](docs/screenshots/abyss-lantern.png) |
+
+![Abyss family](docs/previews/abyss.svg)
 
 The first twelve share the same syntax colors. Black only changes the backgrounds; the tinted variants also change the UI
 accent and the comment color to match their hue. See [`docs/PALETTE.md`](docs/PALETTE.md) for the exact values.
@@ -163,9 +165,13 @@ Something else is probably overriding the theme colors:
 ## Development
 
 ```
-palette.json          the only place where colors live
+palettes/             the only place where colors live
+  base.json           base colors and the color each element uses
+  <family>.json       one file per family, with its themes
 core_theme/           the generator (Python 3.10+, no dependencies)
-  palette.py          resolves palette.json into complete themes
+  palette.py          reads palettes/ and resolves complete themes
+  theme.py            the Theme and Family classes targets receive
+  validation.py       checks on the palette files
   color.py            alpha and contrast helpers
   cli.py              the list, build and check commands
   targets/            one module per output
@@ -180,8 +186,9 @@ extension. Do not edit generated files by hand.
 ```sh
 python3 -m core_theme list                # theme and target names
 python3 -m core_theme build               # regenerate everything
-python3 -m core_theme check               # fail if a generated file is out of date
+python3 -m core_theme check               # fail if a generated file is out of date or left over
 python3 -m unittest                       # run the tests
+ruff check                                # lint (pip install ruff)
 ```
 
 To export only some themes or targets to another folder:
@@ -192,9 +199,29 @@ python3 -m core_theme build --out ~/themes --target neovim,kitty --theme sakura,
 
 `default` is the name of the base theme.
 
-**Add a theme:** add an entry to `variants` in `palette.json` with a `label`, a `family` and the `colors` it
-changes; everything else is inherited from the base palette. A family can also change which color each element uses
-(`role_set`), turn italics off (`plain`) and set the bracket colors (`brackets`). Then run `build`.
+**Add a theme:** add an entry to `themes` in the file of its family, with a `label` and the `colors` it changes;
+everything else is inherited from `base.json`. Then run `build` and list the theme in the two READMEs.
+
+**Add a family:** create `palettes/<family>.json`. The generator finds it by itself, including for the palette
+reference and the preview images.
+
+```jsonc
+{
+  "order": 7,                       // position in the theme list
+  "title": "Night family",          // section in docs/PALETTE.md
+  "description": "What makes it different.",
+  "preview": "core",                // optional: share a preview image; default is one per family
+  "plain": true,                    // optional: no italics in code
+  "brackets": ["red", "blue", "night_glow"],                   // optional: bracket pair colors
+  "roles": { "syntax": { "keyword": ["night_glow", ""] } },    // optional: only the roles that change
+  "themes": {
+    "night": { "label": "Night", "colors": { "bg": "#05060A", "night_glow": "#9AB8FF" } }
+  }
+}
+```
+
+A family can define new colors, like `night_glow`, as long as each of its themes has them. Mistakes such as a
+misspelled name or an invalid hex stop the build with a message that says where they are.
 
 **Add an editor or terminal:** create a module in `core_theme/targets/` with a function
 `render(palette, themes)` that returns `{relative path: file content}`, and register it in

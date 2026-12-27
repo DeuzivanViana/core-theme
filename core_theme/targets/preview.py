@@ -1,15 +1,10 @@
 """docs/previews/*.svg: contact sheets with a small editor mockup per theme."""
 from html import escape
 
-from ..palette import Palette, Theme
+from ..palette import Palette
+from ..theme import Theme
 
-# Sheet name -> families it shows (None is the base theme).
-SHEETS = {
-    "core": (None, "black", "tinted"),
-    "palettes": ("palette",),
-    "ir": ("ir",),
-    "blood": ("blood",),
-}
+BASE_SHEET = "core"   # the sheet that starts with the base theme
 
 COLUMNS = 3
 CARD_W, CARD_H, GAP = 560, 330, 16
@@ -110,9 +105,8 @@ def sheet(themes: list[Theme]) -> str:
 
 
 def render(palette: Palette, themes: list[Theme]) -> dict[str, str]:
-    files = {}
-    for name, families in SHEETS.items():
-        members = [t for t in themes if t.family in families]
-        if members:
-            files[f"docs/previews/{name}.svg"] = sheet(members)
-    return files
+    """One sheet per family; families with the same `preview` name share a sheet."""
+    sheets: dict[str, list[Theme]] = {}
+    for theme in themes:
+        sheets.setdefault(theme.family.preview if theme.family else BASE_SHEET, []).append(theme)
+    return {f"docs/previews/{name}.svg": sheet(members) for name, members in sheets.items()}

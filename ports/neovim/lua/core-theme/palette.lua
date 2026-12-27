@@ -1,5 +1,5 @@
--- GENERATED FILE from palette.json (single source shared with every other port).
--- To customize, edit palette.json and run `python3 -m core_theme build`.
+-- GENERATED FILE from palettes/ (single source shared with every other port).
+-- To customize, edit palettes/ and run `python3 -m core_theme build`.
 local M = {}
 
 ---@class CoreThemeColors

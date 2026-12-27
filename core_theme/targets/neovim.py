@@ -1,5 +1,6 @@
 """Neovim: a Lua palette module with the base colors, the roles and every variant."""
-from ..palette import BASE, Palette, Theme
+from ..palette import BASE, Palette
+from ..theme import Theme
 
 LUA_RESERVED = {"and", "break", "do", "else", "elseif", "end", "false", "for", "function", "goto", "if", "in",
                 "local", "nil", "not", "or", "repeat", "return", "then", "true", "until", "while"}
@@ -22,10 +23,10 @@ def string_table(values: dict, indent: str) -> list[str]:
 
 
 def module(palette: Palette, variants: list[Theme]) -> str:
-    base = palette.themes[BASE]
+    base = palette.base
     lines = [
-        "-- GENERATED FILE from palette.json (single source shared with every other port).",
-        "-- To customize, edit palette.json and run `python3 -m core_theme build`.",
+        "-- GENERATED FILE from palettes/ (single source shared with every other port).",
+        "-- To customize, edit palettes/ and run `python3 -m core_theme build`.",
         "local M = {}",
         "",
         "---@class CoreThemeColors",

@@ -1,5 +1,6 @@
 """Ghostty: one extensionless theme file per theme."""
-from ..palette import Palette, Theme
+from ..palette import Palette
+from ..theme import Theme
 
 
 def config(theme: Theme) -> str:

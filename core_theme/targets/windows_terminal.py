@@ -4,7 +4,8 @@ Usage: paste the object into the "schemes" array of settings.json, then set "col
 """
 import json
 
-from ..palette import Palette, Theme
+from ..palette import Palette
+from ..theme import Theme
 
 NAMES = ("black", "red", "green", "yellow", "blue", "purple", "cyan", "white")
 

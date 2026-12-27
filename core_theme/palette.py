@@ -1,103 +1,81 @@
-"""Load palette.json and resolve it into complete, ready-to-render themes.
+"""Load the files in palettes/ and resolve them into complete, ready-to-render themes.
 
-Targets only ever see `Palette` and `Theme`, so none of them needs to know how variants inherit.
+Targets only ever see `Palette`, `Family` and `Theme`, so none of them needs to know how themes inherit.
 """
 import json
-from dataclasses import dataclass
-from functools import cached_property
 from pathlib import Path
 
-from .color import with_alpha
+from .theme import Family, Theme
+from .validation import validate
 
-PALETTE_FILE = Path(__file__).resolve().parent.parent / "palette.json"
+PALETTES = Path(__file__).resolve().parent.parent / "palettes"
 BASE = "default"
 
 
-@dataclass(frozen=True)
-class Theme:
-    """One theme with every color and role already resolved."""
+class PaletteError(Exception):
+    """The palette files cannot be used; the message lists every problem."""
 
-    key: str                # "default", "black", "ir-frost"
-    slug: str               # file name stem: "core-theme", "core-theme-black"
-    label: str              # display name: "Core", "Core Black"
-    family: str | None      # key of palette.json > families; None for the base theme
-    colors: dict            # palette name -> hex
-    overrides: dict         # only the colors this variant changes
-    roles: dict             # syntax / diagnostic / git / ui -> palette name
-    plain: bool = False     # no italics in code
-    brackets: tuple = ()    # bracket pair colors, when they differ from the default
 
-    def color(self, name: str) -> str:
-        return self.colors[name]
+def unique_keys(pairs: list[tuple[str, object]]) -> dict:
+    """JSON silently keeps the last of two equal keys; refuse them instead."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"`{key}` appears twice in the same object")
+        result[key] = value
+    return result
 
-    def alpha(self, name: str, alpha: float) -> str:
-        return with_alpha(self.colors[name], alpha)
 
-    def role(self, role: str) -> str:
-        """Hex color of a syntax role."""
-        return self.colors[self.syntax[role][0]]
-
-    @property
-    def syntax(self) -> dict:
-        return self.roles["syntax"]
-
-    @property
-    def diagnostic(self) -> dict:
-        return {k: self.colors[v] for k, v in self.roles["diagnostic"].items()}
-
-    @property
-    def git(self) -> dict:
-        return {k: self.colors[v] for k, v in self.roles["git"].items()}
-
-    @property
-    def accent(self) -> str:
-        return self.colors[self.roles["ui"]["accent"]]
-
-    @property
-    def accent_hover(self) -> str:
-        return self.colors[self.roles["ui"]["accent_hover"]]
-
-    @property
-    def ansi(self) -> list[str]:
-        """The 16 terminal colors, in ANSI order."""
-        names = ("bg_4", "red", "green", "yellow", "blue", "purple", "cyan", "fg",
-                 "fg_3", "bright_red", "bright_green", "bright_yellow", "bright_blue",
-                 "bright_purple", "bright_cyan", "white")
-        return [self.colors[n] for n in names]
+def read(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+    except FileNotFoundError:
+        raise PaletteError(f"{path.name}: file not found in {path.parent}") from None
+    except ValueError as error:
+        raise PaletteError(f"{path.name}: {error}") from None
 
 
 class Palette:
-    """The parsed palette.json."""
+    """The base palette plus every family, already validated."""
 
-    def __init__(self, data: dict):
-        self.data = data
-        self.name = data["name"]
-        self.slug = data["slug"]
-        self.description = data["description"]
+    def __init__(self, base: dict, families: dict[str, dict]):
+        """`families` maps each family key to the content of its file, in any order."""
+        if errors := validate(base, families, BASE):
+            raise PaletteError("\n".join(errors))
+        self.name: str = base["name"]
+        self.slug: str = base["slug"]
+        self.description: str = base["description"]
+        self.families: list[Family] = []
+        self.base = Theme(BASE, self.slug, self.name, None, base["colors"], {}, base["roles"])
+        self.themes: dict[str, Theme] = {BASE: self.base}   # by key, the base one first
+        for key, data in sorted(families.items(), key=lambda item: item[1]["order"]):
+            self._add_family(key, data)
 
     @classmethod
-    def load(cls, path: Path = PALETTE_FILE) -> "Palette":
-        return cls(json.loads(path.read_text(encoding="utf-8")))
+    def load(cls, folder: Path = PALETTES) -> "Palette":
+        """Read base.json and every other .json file in the folder, one per family."""
+        base = read(folder / "base.json")
+        return cls(base, {path.stem: read(path) for path in sorted(folder.glob("*.json")) if path.stem != "base"})
 
-    @cached_property
-    def themes(self) -> dict[str, Theme]:
-        """Every theme by key, the base one first."""
-        base = Theme(BASE, self.slug, self.name, None, self.data["colors"], {}, self.data["roles"])
-        return {BASE: base, **{key: self._variant(key, v) for key, v in self.data["variants"].items()}}
-
-    def _variant(self, key: str, variant: dict) -> Theme:
-        family = self.data["families"][variant["family"]]
-        roles = dict(self.data["roles"])
-        for group, changed in self.data["role_sets"].get(family.get("role_set"), {}).items():
-            roles[group] = {**roles[group], **changed}
-        return Theme(
+    def _add_family(self, key: str, data: dict) -> None:
+        family = Family(
             key=key,
-            slug=f"{self.slug}-{key}",
-            label=f"{self.name} {variant['label']}",
-            family=variant["family"],
-            colors={**self.data["colors"], **variant["colors"]},
-            overrides=variant["colors"],
-            roles=roles,
-            plain=family.get("plain", False),
-            brackets=tuple(family.get("brackets", ())),
+            title=data["title"],
+            description=data["description"],
+            preview=data.get("preview", key),
+            plain=data.get("plain", False),
+            brackets=tuple(data.get("brackets", ())),
+            roles=data.get("roles", {}),
         )
+        self.families.append(family)
+        roles = {group: {**entries, **family.roles.get(group, {})} for group, entries in self.base.roles.items()}
+        for theme, values in data["themes"].items():
+            self.themes[theme] = Theme(
+                key=theme,
+                slug=f"{self.slug}-{theme}",
+                label=f"{self.name} {values['label']}",
+                family=family,
+                colors={**self.base.colors, **values["colors"]},
+                overrides=values["colors"],
+                roles=roles,
+            )

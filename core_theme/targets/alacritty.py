@@ -1,5 +1,6 @@
 """Alacritty: one .toml per theme."""
-from ..palette import Palette, Theme
+from ..palette import Palette
+from ..theme import Theme
 
 NAMES = ("black", "red", "green", "yellow", "blue", "magenta", "cyan", "white")
 
@@ -24,10 +25,10 @@ def config(theme: Theme) -> str:
         'text = "CellForeground"',
         "",
         "[colors.normal]",
-        *(f'{name} = "{color}"' for name, color in zip(NAMES, ansi[:8])),
+        *(f'{name} = "{color}"' for name, color in zip(NAMES, ansi[:8], strict=True)),
         "",
         "[colors.bright]",
-        *(f'{name} = "{color}"' for name, color in zip(NAMES, ansi[8:])),
+        *(f'{name} = "{color}"' for name, color in zip(NAMES, ansi[8:], strict=True)),
     ]
     return "\n".join(lines) + "\n"
 
