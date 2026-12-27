@@ -5,11 +5,16 @@ in [`palettes/`](palettes), so code looks the same in VS Code, Neovim and your t
 
 The base theme has a charcoal background `#0A0A0A`, a sea-green accent `#80CBC4` and soft pastel syntax colors.
 
-| Port | Files | Install |
+Download the files from the [releases page](https://github.com/DeuzivanViana/core-theme/releases):
+
+| Editor or terminal | File | Install |
 |---|---|---|
-| VS Code | [`ports/vscode`](ports/vscode) | [see below](#vs-code) |
-| Neovim | [`ports/neovim`](ports/neovim) | [see below](#neovim) |
-| kitty, Alacritty, Ghostty, WezTerm, Windows Terminal | [`ports/<terminal>`](ports) | [see below](#terminals) |
+| VS Code | `core-theme-<version>.vsix` | [see below](#vs-code) |
+| Neovim | `core-theme-neovim-<version>.zip` | [see below](#neovim) |
+| kitty, Alacritty, Ghostty, WezTerm, Windows Terminal | `core-theme-<terminal>-<version>.zip` | [see below](#terminals) |
+| Everything | `core-theme-all-<version>.zip` | |
+
+Every file has the 44 themes. To get only one theme or one family, [build it yourself](#build-the-themes).
 
 ## Themes
 
@@ -98,21 +103,17 @@ accent and the comment color to match their hue. See [`docs/PALETTE.md`](docs/PA
 
 ### VS Code
 
-Package the extension and install it:
+Install the `.vsix` with **Extensions: Install from VSIX...** in the command palette, or from a terminal:
 
 ```sh
-cd ports/vscode
-npx @vscode/vsce package
-code --install-extension core-theme-2.2.0.vsix
+code --install-extension core-theme-1.0.0.vsix
 ```
-
-Or copy `ports/vscode` to `~/.vscode/extensions/core-theme` and restart VS Code.
 
 Then press `Ctrl+K Ctrl+T` (`Cmd+K Cmd+T` on macOS) and pick any **Core** theme.
 
 ### Neovim
 
-`ports/neovim/lua/core-theme/palette.lua` is a palette module for a colorscheme plugin to read; it is not a
+`neovim/lua/core-theme/palette.lua` is a palette module for a colorscheme plugin to read; it is not a
 colorscheme by itself:
 
 - `M.colors` and `M.roles`: the base palette, and which color each element uses.
@@ -122,7 +123,7 @@ colorscheme by itself:
 
 ### Terminals
 
-Copy the file of the theme you want from `ports/<terminal>/`, for example `ports/kitty/core-theme-sakura.conf`.
+Unzip the file of your terminal and copy the theme you want, for example `kitty/core-theme-sakura.conf`.
 The first lines of each file say where it goes and how to include it. For Windows Terminal, paste the JSON object
 into the `schemes` array of `settings.json` and set `colorScheme` in a profile.
 
@@ -150,45 +151,59 @@ Something else is probably overriding the theme colors:
 }
 ```
 
+## Build the themes
+
+You need Python 3.10 or newer and nothing else. The files go to `target/`, with one folder per editor or terminal.
+
+```sh
+python3 -m core_theme list                              # theme, family and target names
+python3 -m core_theme build                             # everything
+python3 -m core_theme build --family blood               # one family
+python3 -m core_theme build --theme sakura              # one theme
+python3 -m core_theme build --theme sakura --target kitty,neovim
+```
+
+Every option takes one name or several separated by commas, and `--theme` and `--family` add up. `default` is the name
+of the base theme. `target/` only keeps the last build of each editor or terminal; use `--out <folder>` to write
+somewhere else.
+
+`target/vscode` is a complete extension with the themes you chose. Copy it to `~/.vscode/extensions/core-theme` and
+restart VS Code, or package it with `npx @vscode/vsce package`.
+
 ## Development
 
 ```
 palettes/             the only place where colors live
   base.json           base colors and the color each element uses
   <family>.json       one file per family, with its themes
-core_theme/           the generator (Python 3.10+, no dependencies)
+core_theme/           the generator (no dependencies)
   palette.py          reads palettes/ and resolves complete themes
   theme.py            the Theme and Family classes targets receive
   validation.py       checks on the palette files
   color.py            alpha and contrast helpers
-  cli.py              the list, build and check commands
+  cli.py              the list, build, docs and check commands
   targets/            one module per output
-ports/                generated files, ready to use
 docs/                 generated palette reference and previews, plus VS Code screenshots
+scripts/package.sh    makes the release files in target/release/
+target/               build output, not committed
 tests/
 ```
 
-Everything under `ports/*/` comes from the generator, except the README, changelog, license and icon of the VS Code
-extension. Do not edit generated files by hand.
+`docs/PALETTE.md` and `docs/previews/` are generated; do not edit them by hand.
 
 ```sh
-python3 -m core_theme list                # theme and target names
-python3 -m core_theme build               # regenerate everything
-python3 -m core_theme check               # fail if a generated file is out of date or left over
+python3 -m core_theme docs                # regenerate docs/
+python3 -m core_theme check               # fail if docs/ is out of date
 python3 -m unittest                       # run the tests
 ruff check                                # lint (pip install ruff)
 ```
 
-To export only some themes or targets to another folder:
-
-```sh
-python3 -m core_theme build --out ~/themes --target neovim,kitty --theme sakura,onyx
-```
-
-`default` is the name of the base theme.
+**Release a version:** change `version` in `core_theme/targets/vscode/manifest.json`, describe it in `CHANGELOG.md` and
+push to `main`. Then create a release on GitHub with a new tag for that version, such as `v1.0.0`. The release workflow
+builds every theme and attaches the files.
 
 **Add a theme:** add an entry to `themes` in the file of its family, with a `label` and the `colors` it changes;
-everything else is inherited from `base.json`. Then run `build` and list the theme in the two READMEs.
+everything else is inherited from `base.json`. Then run `docs` and list the theme in the two READMEs.
 
 **Add a family:** create `palettes/<family>.json`. The generator finds it by itself, including for the palette
 reference and the preview images.
@@ -213,4 +228,4 @@ misspelled name or an invalid hex stop the build with a message that says where 
 
 **Add an editor or terminal:** create a module in `core_theme/targets/` with a function
 `render(palette, themes)` that returns `{relative path: file content}`, and register it in
-`core_theme/targets/__init__.py`. Each theme arrives with every color and role already resolved.
+`core_theme/targets/__init__.py`. The paths start with the name it is registered under. Each theme arrives with every color and role already resolved.

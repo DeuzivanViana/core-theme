@@ -34,4 +34,4 @@ def config(theme: Theme) -> str:
 
 
 def render(palette: Palette, themes: list[Theme]) -> dict[str, str]:
-    return {f"ports/alacritty/{t.slug}.toml": config(t) for t in themes}
+    return {f"alacritty/{t.slug}.toml": config(t) for t in themes}

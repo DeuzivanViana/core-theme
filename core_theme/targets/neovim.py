@@ -79,4 +79,4 @@ def module(palette: Palette, variants: list[Theme]) -> str:
 
 def render(palette: Palette, themes: list[Theme]) -> dict[str, str]:
     variants = [t for t in themes if t.key != BASE]
-    return {f"ports/neovim/lua/{palette.slug}/palette.lua": module(palette, variants)}
+    return {f"neovim/lua/{palette.slug}/palette.lua": module(palette, variants)}

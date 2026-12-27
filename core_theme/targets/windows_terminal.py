@@ -25,4 +25,4 @@ def scheme(theme: Theme) -> dict:
 
 
 def render(palette: Palette, themes: list[Theme]) -> dict[str, str]:
-    return {f"ports/windows-terminal/{t.slug}.json": json.dumps(scheme(t), indent=2) + "\n" for t in themes}
+    return {f"windows-terminal/{t.slug}.json": json.dumps(scheme(t), indent=2) + "\n" for t in themes}

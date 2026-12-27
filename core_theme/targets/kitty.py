@@ -28,4 +28,4 @@ def config(theme: Theme) -> str:
 
 
 def render(palette: Palette, themes: list[Theme]) -> dict[str, str]:
-    return {f"ports/kitty/{t.slug}.conf": config(t) for t in themes}
+    return {f"kitty/{t.slug}.conf": config(t) for t in themes}

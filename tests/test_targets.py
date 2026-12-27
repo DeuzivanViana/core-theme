@@ -11,20 +11,31 @@ class VSCodeTest(unittest.TestCase):
     def setUp(self):
         self.palette = Palette.load()
         self.files = vscode.render(self.palette, list(self.palette.themes.values()))
-        self.manifest = json.loads(self.files["ports/vscode/package.json"])
+        self.manifest = json.loads(self.files["vscode/package.json"])
 
     def test_manifest_lists_every_theme(self):
         listed = self.manifest["contributes"]["themes"]
         self.assertEqual(len(listed), len(self.palette.themes))
         for entry in listed:
-            theme = json.loads(self.files[f"ports/vscode/{entry['path'].removeprefix('./')}"])
+            theme = json.loads(self.files[f"vscode/{entry['path'].removeprefix('./')}"])
             self.assertEqual(theme["name"], entry["label"])
 
     def test_manifest_description_counts_the_themes(self):
         self.assertIn(f"{len(self.palette.themes)} dark themes", self.manifest["description"])
 
+    def test_partial_build_is_a_complete_extension(self):
+        files = vscode.render(self.palette, [self.palette.themes["sakura"]])
+        self.assertEqual(set(files), {"vscode/package.json", "vscode/themes/core-theme-sakura.json", "vscode/README.md",
+                                      "vscode/CHANGELOG.md", "vscode/LICENSE", "vscode/icon.png"})
+        manifest = json.loads(files["vscode/package.json"])
+        self.assertEqual([t["label"] for t in manifest["contributes"]["themes"]], ["Core Sakura"])
+        self.assertEqual(manifest["description"], "Dark themes: Core Sakura.")
+
+    def test_changelog_has_the_current_version(self):
+        self.assertIn(f"## {self.manifest['version']}\n", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+
     def test_plain_themes_have_no_italics_in_code(self):
-        theme = json.loads(self.files["ports/vscode/themes/core-theme-ir-frost.json"])
+        theme = json.loads(self.files["vscode/themes/core-theme-ir-frost.json"])
         italic = [t["name"] for t in theme["tokenColors"] if "italic" in t["settings"].get("fontStyle", "")]
         self.assertEqual(italic, ["Markdown: italic", "Markdown: bold italic"])
 
@@ -45,7 +56,7 @@ class ReadmeTest(unittest.TestCase):
     def test_readmes_have_every_theme(self):
         palette = Palette.load()
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        extension = (ROOT / "ports/vscode/README.md").read_text(encoding="utf-8")
+        extension = (ROOT / "core_theme/targets/vscode/extension/README.md").read_text(encoding="utf-8")
         for text in (readme, extension):
             self.assertIn(f"{len(palette.themes)} dark themes", text)
         self.assertEqual([t.label for t in palette.themes.values() if f"**{t.label}**" not in readme], [])

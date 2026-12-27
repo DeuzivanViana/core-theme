@@ -29,4 +29,4 @@ def config(theme: Theme) -> str:
 
 
 def render(palette: Palette, themes: list[Theme]) -> dict[str, str]:
-    return {f"ports/wezterm/{t.slug}.lua": config(t) for t in themes}
+    return {f"wezterm/{t.slug}.lua": config(t) for t in themes}

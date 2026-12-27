@@ -1,0 +1,36 @@
+name: Release
+
+# Runs for every new version tag, whether it is pushed or created together with a release on GitHub.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: The tag matches the version of the project
+        run: |
+          version=$(jq -r .version core_theme/targets/vscode/manifest.json)
+          if [[ "$TAG" != "v$version" ]]; then
+            echo "::error::The tag is $TAG but manifest.json says $version. Update the version or use the tag v$version."
+            exit 1
+          fi
+      - run: python3 -m unittest
+      - run: scripts/package.sh
+      - name: Attach the files to the release
+        run: |
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" --verify-tag --title "Core Theme $TAG" --generate-notes
+          fi
+          gh release upload "$TAG" target/release/* --clobber

@@ -20,4 +20,4 @@ def config(theme: Theme) -> str:
 
 
 def render(palette: Palette, themes: list[Theme]) -> dict[str, str]:
-    return {f"ports/ghostty/{t.slug}": config(t) for t in themes}
+    return {f"ghostty/{t.slug}": config(t) for t in themes}

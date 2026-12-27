@@ -1,4 +1,4 @@
-"""VS Code: the extension folder (manifest and one color theme per theme)."""
+"""VS Code: a complete extension folder, ready to package or to copy into the extensions folder."""
 import json
 from pathlib import Path
 
@@ -8,6 +8,16 @@ from .tokens import semantic_token_colors, token_colors
 from .ui import ui_colors
 
 MANIFEST = Path(__file__).with_name("manifest.json")
+EXTENSION = Path(__file__).with_name("extension")
+ROOT = Path(__file__).resolve().parents[3]
+
+# Files the extension ships as they are.
+STATIC = {
+    "README.md": EXTENSION / "README.md",
+    "icon.png": EXTENSION / "icon.png",
+    "CHANGELOG.md": ROOT / "CHANGELOG.md",
+    "LICENSE": ROOT / "LICENSE",
+}
 
 
 def remove_italics(theme: dict) -> None:
@@ -51,19 +61,27 @@ def theme_path(theme: Theme) -> str:
     return f"themes/{theme.slug}.json"
 
 
-def manifest(themes: list[Theme]) -> dict:
-    """package.json: the static manifest plus the theme count and the list of themes."""
+def description(palette: Palette, themes: list[Theme], full: str) -> str:
+    """The marketplace text, or the list of themes when only some of them were built."""
+    if len(themes) == len(palette.themes):
+        return full.format(theme_count=len(themes))
+    return f"Dark themes: {', '.join(t.label for t in themes)}."
+
+
+def manifest(palette: Palette, themes: list[Theme]) -> dict:
+    """package.json: the static manifest plus the description and the list of themes."""
     static = json.loads(MANIFEST.read_text(encoding="utf-8"))
     return {
         **static,
-        "description": static["description"].format(theme_count=len(themes)),
+        "description": description(palette, themes, static["description"]),
         "contributes": {"themes": [
             {"label": t.label, "uiTheme": "vs-dark", "path": f"./{theme_path(t)}"} for t in themes
         ]},
     }
 
 
-def render(palette: Palette, themes: list[Theme]) -> dict[str, str]:
-    files = {"package.json": manifest(themes), **{theme_path(t): color_theme(t) for t in themes}}
-    return {f"ports/vscode/{path}": json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-            for path, data in files.items()}
+def render(palette: Palette, themes: list[Theme]) -> dict[str, str | bytes]:
+    data = {"package.json": manifest(palette, themes), **{theme_path(t): color_theme(t) for t in themes}}
+    files = {path: json.dumps(content, indent=2, ensure_ascii=False) + "\n" for path, content in data.items()}
+    static = {path: source.read_bytes() for path, source in STATIC.items()}
+    return {f"vscode/{path}": content for path, content in {**files, **static}.items()}
