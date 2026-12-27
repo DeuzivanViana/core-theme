@@ -212,3 +212,16 @@ The base red measures about 4:1 on these backgrounds, a little under AA for text
 | Blood Clot | `#0D0809` | `#D04A5C` | `#EBDAD6` | `#C08A86` | `#C9A878` | `#CF8A64` | `#D2B8B4` | `#E0707C` | `#B58BA0` | `#856F6F` | 4.6:1 | 3.4:1 |
 | Blood Bone | `#000000` | `#DC1F3A` | `#FFFFFF` | `#A8A195` | `#C9C2B2` | `#C9C2B2` | `#D8D4CB` | `#DC1F3A` | `#8F8B84` | `#707070` | 4.3:1 | 3.8:1 |
 | Blood Moon | `#000000` | `#F0384F` | `#F4F2EE` | `#8FB0C8` | `#E0C48A` | `#E59A6B` | `#B9C4CE` | `#F59AAE` | `#A9A4DC` | `#747D86` | 5.4:1 | 3.8:1 |
+
+## Abyss family (VS Code: Core Abyss <Name> · Neovim: core-theme-abyss-<name>)
+
+Ocean blue over black, with pearl text and **no italics**. Abyss and Abyss Black share the same syntax colors; the others move the balance. Every syntax color, comments included, has 4.5:1 or more against `bg`.
+
+| Variant | `bg` | keyword | func | type | string | number | prop | const | special | punct | Contrast of keyword | Contrast of comments |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Abyss | `#0A0A0A` | `#5FB8CF` | `#F0FAFA` | `#8FA8E0` | `#93CDB0` | `#E6B673` | `#BFD2D6` | `#F09A85` | `#C3A5DC` | `#7A8B91` | 8.7:1 | 4.9:1 |
+| Abyss Black | `#000000` | `#5FB8CF` | `#F0FAFA` | `#8FA8E0` | `#93CDB0` | `#E6B673` | `#BFD2D6` | `#F09A85` | `#C3A5DC` | `#7A8B91` | 9.2:1 | 5.0:1 |
+| Abyss Reef | `#000000` | `#35CBEA` | `#F2FEFF` | `#86AEFF` | `#7FE3B4` | `#FFCB6B` | `#BDE0E8` | `#FF8F8A` | `#D3A0FF` | `#7D9299` | 10.9:1 | 5.0:1 |
+| Abyss Drift | `#080D10` | `#74A9BA` | `#E2EBED` | `#8FA3C9` | `#97BBA6` | `#CDAE82` | `#B4C5CA` | `#D69C90` | `#B3A0C6` | `#788A91` | 7.6:1 | 5.1:1 |
+| Abyss Pearl | `#000000` | `#5FB8CF` | `#FFFFFF` | `#A3B2BA` | `#C9D3D0` | `#C9D3D0` | `#D3DDE0` | `#5FB8CF` | `#8D9DA4` | `#74858B` | 9.2:1 | 5.0:1 |
+| Abyss Lantern | `#000000` | `#4FB3C8` | `#FFF7E6` | `#82BFD0` | `#F2C063` | `#F0955A` | `#D6D2C4` | `#F2806E` | `#A8C98F` | `#82898A` | 8.6:1 | 5.0:1 |

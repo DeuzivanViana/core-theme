@@ -1,0 +1,35 @@
+# Core Abyss Black — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-abyss-black.toml"]
+[colors.primary]
+background = "#000000"
+foreground = "#DCE6E8"
+
+[colors.cursor]
+cursor = "#5FB8CF"
+text = "#000000"
+
+[colors.selection]
+background = "#14303A"
+text = "CellForeground"
+
+[colors.normal]
+black = "#14303A"
+red = "#F07C7C"
+green = "#93CDB0"
+yellow = "#E6B673"
+blue = "#8FA8E0"
+magenta = "#C3A5DC"
+cyan = "#5FB8CF"
+white = "#DCE6E8"
+
+[colors.bright]
+black = "#6F7E83"
+red = "#F4A3A3"
+green = "#B3DCC8"
+yellow = "#EECC9D"
+blue = "#B1C2E9"
+magenta = "#D5C0E6"
+cyan = "#8FCDDD"
+white = "#FFFFFF"

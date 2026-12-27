@@ -1,0 +1,35 @@
+# Core Abyss Pearl — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-abyss-pearl.toml"]
+[colors.primary]
+background = "#000000"
+foreground = "#DCE6E8"
+
+[colors.cursor]
+cursor = "#5FB8CF"
+text = "#000000"
+
+[colors.selection]
+background = "#14303A"
+text = "CellForeground"
+
+[colors.normal]
+black = "#14303A"
+red = "#E58A8A"
+green = "#A9BFB4"
+yellow = "#CFC4AE"
+blue = "#A3B2C4"
+magenta = "#B8AEC4"
+cyan = "#5FB8CF"
+white = "#DCE6E8"
+
+[colors.bright]
+black = "#6F7E83"
+red = "#EDADAD"
+green = "#C3D2CA"
+yellow = "#DDD6C6"
+blue = "#BFC9D6"
+magenta = "#CDC6D6"
+cyan = "#8FCDDD"
+white = "#FFFFFF"

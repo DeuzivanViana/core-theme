@@ -1,8 +1,8 @@
 {
   "name": "core-theme",
   "displayName": "Core Theme",
-  "description": "Dark charcoal theme with a sea-green accent. 38 dark themes: Core, Core Black, ten tinted variants, ten black-background palettes, ten IR variants without italics and six blood-red ones.",
-  "version": "2.1.0",
+  "description": "Dark charcoal theme with a sea-green accent. 44 dark themes: Core, Core Black, ten tinted variants, ten black-background palettes, ten IR variants without italics, six blood-red ones and six ocean-blue ones.",
+  "version": "2.2.0",
   "publisher": "core-theme",
   "license": "MIT",
   "repository": {
@@ -218,6 +218,36 @@
         "label": "Core Blood Moon",
         "uiTheme": "vs-dark",
         "path": "./themes/core-theme-blood-moon.json"
+      },
+      {
+        "label": "Core Abyss",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-abyss.json"
+      },
+      {
+        "label": "Core Abyss Black",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-abyss-black.json"
+      },
+      {
+        "label": "Core Abyss Reef",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-abyss-reef.json"
+      },
+      {
+        "label": "Core Abyss Drift",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-abyss-drift.json"
+      },
+      {
+        "label": "Core Abyss Pearl",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-abyss-pearl.json"
+      },
+      {
+        "label": "Core Abyss Lantern",
+        "uiTheme": "vs-dark",
+        "path": "./themes/core-theme-abyss-lantern.json"
       }
     ]
   }

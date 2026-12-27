@@ -166,21 +166,35 @@ def ir_section(palette: Palette, themes: list[Theme]) -> list[str]:
     return [*out, ""]
 
 
-def blood_section(palette: Palette, themes: list[Theme]) -> list[str]:
+def own_syntax_table(palette: Palette, themes: list[Theme], prefix: str) -> list[str]:
+    """One row per theme with the syntax colors named `<prefix>_*`, for families that define their own."""
     keys = ("keyword", "func", "type", "string", "number", "prop", "const", "special", "punct")
+    out = ["| Variant | `bg` | " + " | ".join(keys) + " | Contrast of keyword | Contrast of comments |",
+           "|" + "---|" * (len(keys) + 4)]
+    for t in themes:
+        cells = " | ".join(f"`{t.color(f'{prefix}_{k}')}`" for k in keys)
+        keyword, comment = (contrast(t.role(role), t.color("bg")) for role in ("keyword", "comment"))
+        out.append(f"| {short(palette, t)} | `{t.color('bg')}` | {cells} | {keyword:.1f}:1 | {comment:.1f}:1 |")
+    return out
+
+
+def blood_section(palette: Palette, themes: list[Theme]) -> list[str]:
     out = ["## Blood family (VS Code: Core Blood <Name> · Neovim: core-theme-blood-<name>)", "",
            "Blood red (`#DC1F3A`) over black, with bone and parchment neutrals and **no italics**. Blood and Blood "
            "Black share the same syntax colors; the others move the balance.", "",
            "The base red measures about 4:1 on these backgrounds, a little under AA for text. It is kept exact in "
            "Blood, Blood Black and Blood Bone; the other three use a brighter or softer red above 4.5:1. Errors use "
            "a different red from keywords, and hints are steel instead of the accent.", "",
-           "| Variant | `bg` | " + " | ".join(keys) + " | Contrast of keyword | Contrast of comments |",
-           "|" + "---|" * (len(keys) + 4)]
-    for t in themes:
-        cells = " | ".join(f"`{t.color(f'blood_{k}')}`" for k in keys)
-        keyword, comment = (contrast(color, t.color("bg")) for color in (t.color("blood_keyword"), t.color("fg_3")))
-        out.append(f"| {short(palette, t)} | `{t.color('bg')}` | {cells} | {keyword:.1f}:1 | {comment:.1f}:1 |")
+           *own_syntax_table(palette, themes, "blood")]
     return [*out, ""]
+
+
+def abyss_section(palette: Palette, themes: list[Theme]) -> list[str]:
+    return ["## Abyss family (VS Code: Core Abyss <Name> · Neovim: core-theme-abyss-<name>)", "",
+            "Ocean blue over black, with pearl text and **no italics**. Abyss and Abyss Black share the same syntax "
+            "colors; the others move the balance. Every syntax color, comments included, has 4.5:1 or more against "
+            "`bg`.", "",
+            *own_syntax_table(palette, themes, "abyss"), ""]
 
 
 FAMILY_SECTIONS = {
@@ -189,6 +203,7 @@ FAMILY_SECTIONS = {
     "palette": palette_section,
     "ir": ir_section,
     "blood": blood_section,
+    "abyss": abyss_section,
 }
 
 

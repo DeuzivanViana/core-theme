@@ -1,0 +1,35 @@
+# Core Abyss Reef — alacritty
+# Usage: copy to ~/.config/alacritty/ and add to alacritty.toml (Alacritty 0.14+):
+#   [general]
+#   import = ["~/.config/alacritty/core-theme-abyss-reef.toml"]
+[colors.primary]
+background = "#000000"
+foreground = "#E4F1F3"
+
+[colors.cursor]
+cursor = "#35CBEA"
+text = "#000000"
+
+[colors.selection]
+background = "#14303A"
+text = "CellForeground"
+
+[colors.normal]
+black = "#14303A"
+red = "#FF7A85"
+green = "#7FE3B4"
+yellow = "#FFCB6B"
+blue = "#7FAAFF"
+magenta = "#D3A0FF"
+cyan = "#35CBEA"
+white = "#E4F1F3"
+
+[colors.bright]
+black = "#6F7E83"
+red = "#FFA2AA"
+green = "#A5EBCA"
+yellow = "#FFDB97"
+blue = "#A5C4FF"
+magenta = "#E0BCFF"
+cyan = "#72DBF0"
+white = "#FFFFFF"

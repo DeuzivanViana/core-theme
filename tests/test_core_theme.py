@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from core_theme.cli import ROOT, main
+from core_theme.color import contrast
 from core_theme.palette import BASE, Palette
 from core_theme.targets import TARGETS
 
@@ -39,6 +40,14 @@ class PaletteTest(unittest.TestCase):
         base, black = self.themes[BASE], self.themes["black"]
         self.assertEqual(black.color("bg"), "#000000")
         self.assertEqual(black.color("cyan"), base.color("cyan"))
+
+    def test_abyss_family_is_readable(self):
+        family = [t for t in self.themes.values() if t.family == "abyss"]
+        self.assertEqual(len(family), 6)
+        for theme in family:
+            self.assertTrue(theme.plain, theme.key)
+            for role in theme.syntax:
+                self.assertGreaterEqual(contrast(theme.role(role), theme.color("bg")), 4.5, f"{theme.key}.{role}")
 
 
 class GeneratedFilesTest(unittest.TestCase):

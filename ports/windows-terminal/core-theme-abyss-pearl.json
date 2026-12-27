@@ -1,0 +1,23 @@
+{
+  "name": "Core Abyss Pearl",
+  "background": "#000000",
+  "foreground": "#DCE6E8",
+  "cursorColor": "#5FB8CF",
+  "selectionBackground": "#14303A",
+  "black": "#14303A",
+  "brightBlack": "#6F7E83",
+  "red": "#E58A8A",
+  "brightRed": "#EDADAD",
+  "green": "#A9BFB4",
+  "brightGreen": "#C3D2CA",
+  "yellow": "#CFC4AE",
+  "brightYellow": "#DDD6C6",
+  "blue": "#A3B2C4",
+  "brightBlue": "#BFC9D6",
+  "purple": "#B8AEC4",
+  "brightPurple": "#CDC6D6",
+  "cyan": "#5FB8CF",
+  "brightCyan": "#8FCDDD",
+  "white": "#DCE6E8",
+  "brightWhite": "#FFFFFF"
+}

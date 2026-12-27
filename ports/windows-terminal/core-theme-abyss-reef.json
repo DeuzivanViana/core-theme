@@ -1,0 +1,23 @@
+{
+  "name": "Core Abyss Reef",
+  "background": "#000000",
+  "foreground": "#E4F1F3",
+  "cursorColor": "#35CBEA",
+  "selectionBackground": "#14303A",
+  "black": "#14303A",
+  "brightBlack": "#6F7E83",
+  "red": "#FF7A85",
+  "brightRed": "#FFA2AA",
+  "green": "#7FE3B4",
+  "brightGreen": "#A5EBCA",
+  "yellow": "#FFCB6B",
+  "brightYellow": "#FFDB97",
+  "blue": "#7FAAFF",
+  "brightBlue": "#A5C4FF",
+  "purple": "#D3A0FF",
+  "brightPurple": "#E0BCFF",
+  "cyan": "#35CBEA",
+  "brightCyan": "#72DBF0",
+  "white": "#E4F1F3",
+  "brightWhite": "#FFFFFF"
+}

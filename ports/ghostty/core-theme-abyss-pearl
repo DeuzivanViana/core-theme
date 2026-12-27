@@ -1,0 +1,24 @@
+# Core Abyss Pearl — ghostty
+# Usage: copy to ~/.config/ghostty/themes/ and set `theme = core-theme-abyss-pearl` in the ghostty config
+background = #000000
+foreground = #DCE6E8
+cursor-color = #5FB8CF
+cursor-text = #000000
+selection-background = #14303A
+selection-foreground = #DCE6E8
+palette = 0=#14303A
+palette = 1=#E58A8A
+palette = 2=#A9BFB4
+palette = 3=#CFC4AE
+palette = 4=#A3B2C4
+palette = 5=#B8AEC4
+palette = 6=#5FB8CF
+palette = 7=#DCE6E8
+palette = 8=#6F7E83
+palette = 9=#EDADAD
+palette = 10=#C3D2CA
+palette = 11=#DDD6C6
+palette = 12=#BFC9D6
+palette = 13=#CDC6D6
+palette = 14=#8FCDDD
+palette = 15=#FFFFFF

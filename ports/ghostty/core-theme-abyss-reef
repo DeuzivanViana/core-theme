@@ -1,0 +1,24 @@
+# Core Abyss Reef — ghostty
+# Usage: copy to ~/.config/ghostty/themes/ and set `theme = core-theme-abyss-reef` in the ghostty config
+background = #000000
+foreground = #E4F1F3
+cursor-color = #35CBEA
+cursor-text = #000000
+selection-background = #14303A
+selection-foreground = #E4F1F3
+palette = 0=#14303A
+palette = 1=#FF7A85
+palette = 2=#7FE3B4
+palette = 3=#FFCB6B
+palette = 4=#7FAAFF
+palette = 5=#D3A0FF
+palette = 6=#35CBEA
+palette = 7=#E4F1F3
+palette = 8=#6F7E83
+palette = 9=#FFA2AA
+palette = 10=#A5EBCA
+palette = 11=#FFDB97
+palette = 12=#A5C4FF
+palette = 13=#E0BCFF
+palette = 14=#72DBF0
+palette = 15=#FFFFFF
